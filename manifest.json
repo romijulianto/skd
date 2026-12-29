@@ -1,0 +1,15 @@
+{
+  "name": "Belajar SKD CPNS 2026",
+  "short_name": "SKD CPNS",
+  "description": "Materi, latihan, jadwal, dan tryout SKD CPNS 2026.",
+  "lang": "id",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#ffd84a",
+  "background_color": "#ffd84a",
+  "icons": [
+    { "src": "ikon.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "ikon.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
