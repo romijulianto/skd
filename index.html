@@ -77,6 +77,8 @@ ul{padding-left:20px;margin:.3em 0 .8em}li{margin:.25em 0}
 .q{background:var(--card);border-radius:14px;padding:16px;margin:12px 0}
 .qn{font-size:13px;color:var(--mut);font-weight:700;margin-bottom:6px}
 .qt{font-size:17px;margin-bottom:12px;white-space:pre-line}
+/* Soal berisi daftar (baris.js): satu butir satu baris. */
+.bl{list-style:none;margin:8px 0;padding:0;white-space:normal}.bl li{display:flex;gap:8px;margin:0;padding:3px 0}.bl li>b{flex:none;min-width:1.15em;font-weight:700;font-variant-numeric:tabular-nums}.bl.bk li>b{min-width:1.7em}.bl.bt li>b{min-width:.55em}.bl li>span{min-width:0;overflow-wrap:break-word}.bl:last-child{margin-bottom:0}
 .opt{display:flex;gap:10px;width:100%;text-align:left;background:var(--bg);border:2px solid var(--line);border-radius:12px;padding:12px;margin:8px 0;min-height:48px;align-items:center;font-size:16px}
 .opt .l{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--card);font-weight:800;font-size:14px}
 .opt.sel{border-color:var(--ink)}.opt.sel .l{background:var(--ink);color:var(--bg)}
@@ -286,7 +288,7 @@ nav.bot a[aria-current] svg{background:var(--y);border-radius:8px;color:var(--yi
 // Progres bawaan untuk versi web publik. Dipasang build.mjs sebelum skrip lain.
 // Digabung sekali per salinan progres: jawaban yang sudah ada di browser ini tetap dipakai, yang belum ada diisi dari salinan.
 {
-const BAWAAN={"aplikasi":"skd26","versi":1,"dibuat":"2026-12-28T22:14:30.573Z","data":{"skd26-latans":{"L0":0,"L1":3,"L115":2,"L2":0,"L3":4,"L32":0,"L33":2,"L34":0,"L35":0,"L36":0,"L94":4},"skd26-bank":{"L115":{"h":"s0o5lq","s":0,"d":"2026-12-29","n":1,"p":0,"c":"h"},"L33":{"h":"4e76l3","s":1,"d":"2026-12-31","n":1,"p":5,"c":"h"},"L34":{"h":"bqx42x","s":0,"d":"2026-12-29","n":2,"p":0,"c":"h"},"L35":{"h":"fub6uu","s":1,"d":"2026-12-31","n":1,"p":5,"c":"h"},"L36":{"h":"c4zkwj","s":0,"d":"2026-12-29","n":3,"p":0,"c":"h"}},"skd26-tugas":{"I:0":"2026-12-28","K:nas":"2026-12-28","K:sil":"2026-12-28"},"skd26-skor":{},"skd26-hasil":[],"skd26-arsip":[],"skd26-log":[{"j":"ulang","t":1798429048463,"ids":["L33","L34","L35"],"p":[5,0,5],"w":[14,25,40],"dari":4},{"j":"ulang","t":1798448882931,"ids":["L36"],"p":[0],"w":[10],"dari":1}],"skd26-jadwal":{"h":"2027-02-02","pasti":false,"libur":0,"plan":[{"d":"2026-12-28","t":["K:sil","K:nas","I:0"],"l":["K:pel","K:ana","K:int","I:1"]},{"d":"2026-12-29","t":["K:pel","K:ana","K:int","I:1","K:ind","K:jej"]},{"d":"2026-12-30","t":["K:bel","I:2","K:hit","K:pan","K:sos","I:3"]},{"d":"2026-12-31","t":["K:der","K:uud","K:pk","I:4","K:tik","K:lem"]},{"d":"2027-01-01","t":["K:snl","I:5","K:nkri","K:tab","K:pro","I:6","K:bhi"]},{"d":"2027-01-02","t":["K:cer","K:rad","I:7","K:bhs","K:fig"]},{"d":"2027-01-04","t":["T:1","R:1"]},{"d":"2027-01-05","t":["T:2","R:2"]},{"d":"2027-01-06","t":["T:3","R:3"]},{"d":"2027-01-07","t":["T:4","R:4"]},{"d":"2027-01-08","t":["T:5","R:5"]},{"d":"2027-01-09","t":["T:6","R:6"]},{"d":"2027-01-11","t":["T:7"]},{"d":"2027-01-12","t":["R:7","U:2027-01-12"]},{"d":"2027-01-13","t":["T:8","R:8"]},{"d":"2027-01-14","t":["T:9","R:9"]},{"d":"2027-01-15","t":["T:10","R:10"]},{"d":"2027-01-16","t":["T:11","R:11"]},{"d":"2027-01-18","t":["T:12","R:12"]},{"d":"2027-01-19","t":["T:13","R:13"]},{"d":"2027-01-20","t":["T:14"]},{"d":"2027-01-21","t":["R:14","U:2027-01-21"]},{"d":"2027-01-22","t":["T:15","R:15"]},{"d":"2027-01-23","t":["T:16","R:16"]},{"d":"2027-01-25","t":["T:17","R:17"]},{"d":"2027-01-26","t":["T:18","R:18"]},{"d":"2027-01-27","t":["T:19","R:19"]},{"d":"2027-01-28","t":["T:20"]},{"d":"2027-01-29","t":["R:20","U:2027-01-29"]},{"d":"2027-01-30","t":["U:2027-01-30"]},{"d":"2027-02-01","t":["X:istilah","X:siap"]}],"o":224},"skd26-tid":1}},VERSI="Versi file 30 Des 21.38 WIB · Berisi progres 29 Des 05.14 WIB";
+const BAWAAN={"aplikasi":"skd26","versi":1,"dibuat":"2026-12-28T22:14:30.573Z","data":{"skd26-latans":{"L0":0,"L1":3,"L115":2,"L2":0,"L3":4,"L32":0,"L33":2,"L34":0,"L35":0,"L36":0,"L94":4},"skd26-bank":{"L115":{"h":"s0o5lq","s":0,"d":"2026-12-29","n":1,"p":0,"c":"h"},"L33":{"h":"4e76l3","s":1,"d":"2026-12-31","n":1,"p":5,"c":"h"},"L34":{"h":"bqx42x","s":0,"d":"2026-12-29","n":2,"p":0,"c":"h"},"L35":{"h":"fub6uu","s":1,"d":"2026-12-31","n":1,"p":5,"c":"h"},"L36":{"h":"c4zkwj","s":0,"d":"2026-12-29","n":3,"p":0,"c":"h"}},"skd26-tugas":{"I:0":"2026-12-28","K:nas":"2026-12-28","K:sil":"2026-12-28"},"skd26-skor":{},"skd26-hasil":[],"skd26-arsip":[],"skd26-log":[{"j":"ulang","t":1798429048463,"ids":["L33","L34","L35"],"p":[5,0,5],"w":[14,25,40],"dari":4},{"j":"ulang","t":1798448882931,"ids":["L36"],"p":[0],"w":[10],"dari":1}],"skd26-jadwal":{"h":"2027-02-02","pasti":false,"libur":0,"plan":[{"d":"2026-12-28","t":["K:sil","K:nas","I:0"],"l":["K:pel","K:ana","K:int","I:1"]},{"d":"2026-12-29","t":["K:pel","K:ana","K:int","I:1","K:ind","K:jej"]},{"d":"2026-12-30","t":["K:bel","I:2","K:hit","K:pan","K:sos","I:3"]},{"d":"2026-12-31","t":["K:der","K:uud","K:pk","I:4","K:tik","K:lem"]},{"d":"2027-01-01","t":["K:snl","I:5","K:nkri","K:tab","K:pro","I:6","K:bhi"]},{"d":"2027-01-02","t":["K:cer","K:rad","I:7","K:bhs","K:fig"]},{"d":"2027-01-04","t":["T:1","R:1"]},{"d":"2027-01-05","t":["T:2","R:2"]},{"d":"2027-01-06","t":["T:3","R:3"]},{"d":"2027-01-07","t":["T:4","R:4"]},{"d":"2027-01-08","t":["T:5","R:5"]},{"d":"2027-01-09","t":["T:6","R:6"]},{"d":"2027-01-11","t":["T:7"]},{"d":"2027-01-12","t":["R:7","U:2027-01-12"]},{"d":"2027-01-13","t":["T:8","R:8"]},{"d":"2027-01-14","t":["T:9","R:9"]},{"d":"2027-01-15","t":["T:10","R:10"]},{"d":"2027-01-16","t":["T:11","R:11"]},{"d":"2027-01-18","t":["T:12","R:12"]},{"d":"2027-01-19","t":["T:13","R:13"]},{"d":"2027-01-20","t":["T:14"]},{"d":"2027-01-21","t":["R:14","U:2027-01-21"]},{"d":"2027-01-22","t":["T:15","R:15"]},{"d":"2027-01-23","t":["T:16","R:16"]},{"d":"2027-01-25","t":["T:17","R:17"]},{"d":"2027-01-26","t":["T:18","R:18"]},{"d":"2027-01-27","t":["T:19","R:19"]},{"d":"2027-01-28","t":["T:20"]},{"d":"2027-01-29","t":["R:20","U:2027-01-29"]},{"d":"2027-01-30","t":["U:2027-01-30"]},{"d":"2027-02-01","t":["X:istilah","X:siap"]}],"o":224},"skd26-tid":1}},VERSI="Versi file 31 Des 06.17 WIB · Berisi progres 29 Des 05.14 WIB";
 let L=null,pesan="";
 try{window.localStorage.getItem("skd26-tid");L=window.localStorage}catch(e){
   // Pratinjau tanpa penyimpanan (misalnya di dalam aplikasi lain): simpan di memori supaya progres tetap tampil.
@@ -16356,7 +16358,7 @@ return {html,cocok,FILM,TIPE};
 // skd26-kembar  {kode soal kembar: {r kode soal asal ("" bila dari sesi Perkuat), a pilihan terakhir, p nilai pertama, u nilai terakhir, n berapa kali, d tanggal terakhir,
 //                h sidik teks, hanya untuk soal tryout}}
 window.KEMBARAN=ctx=>{
-const {CR,app,store,esc,hash,shuffle,TOP,SUBN,qtext,optHTML,pbHTML,LAT,KMB,TOS,latAns}=ctx;
+const {CR,app,store,esc,hash,shuffle,TOP,SUBN,stext,optHTML,pbHTML,LAT,KMB,TOS,latAns}=ctx;
 const LT=()=>ctx.LT(),soal=id=>LT().soal(id);
 let K={};
 const simpan=()=>store.set("skd26-kembar",K);
@@ -16448,7 +16450,7 @@ function html(asal,langsung,kecuali){
   if(!selesai&&!langsung&&!buka.has(asal))return `<div class="km" data-km="${asal}"><button class="btn y" data-kmb style="width:100%">Uji lagi dengan soal kembar</button></div>`;
   const kali=selesai?e.n:(e?e.n:0)+1,q=acak(id,kali),a=selesai?q.opts.indexOf(soal(id).opts[e.a]):null,p=selesai?LT().nilai(soal(id),e.a):null;
   return `<div class="km" data-km="${asal}" data-kid="${id}"><div class="kj"><div>${judul(id,x.yakin)}</div>${CR.tombol(id,selesai||!e?0:new Date().setHours(0,0,0,0))}</div>${selesai?"":`<p class="small mut" style="margin:0 0 8px">Kamu sudah melihat pembahasannya. Sekarang coba sendiri: ini menguji apakah kamu paham, bukan hafal jawabannya.</p>`}
-  <div class="qt">${qtext(q.q)}</div>${optHTML(q,a,selesai)}${selesai?pbHTML(q,a)+putusan(asal,id,p,x.yakin):""}</div>`;
+  <div class="qt">${stext(q)}</div>${optHTML(q,a,selesai)}${selesai?pbHTML(q,a)+putusan(asal,id,p,x.yakin):""}</div>`;
 }
 function putusan(asal,id,p,yakin){
   const q=soal(id),n=yakin?tepat(pola(id)):0,b=LT().bank()[asal],kapan=b&&b.s<3?` Soal asalnya diulang ${LT().tglBaca(b.d)}.`:"",lagi=cari(asal,new Set([...sedang(),id]));
@@ -16499,7 +16501,7 @@ return {muat,html,pola,sama,namaPola,cari,untukUlang,catat,rekap,dipahami,terpak
 //              Tidak ikut terhapus saat tryout diulang.
 // skd26-sesi   latihan cepat atau ulangan yang sedang berjalan. skd26-log = sesi yang sudah selesai.
 window.LATIH=ctx=>{
-const {CR,app,store,esc,ask,LAT,TOS,TOP,SUBN,ASQ,AWL,KMB,hash,shuffle,qtext,optHTML,pbHTML,videoHTML,latAns}=ctx;
+const {CR,app,store,esc,ask,LAT,TOS,TOP,SUBN,ASQ,AWL,KMB,hash,shuffle,qtext,stext,optHTML,pbHTML,videoHTML,latAns}=ctx;
 const KB=()=>ctx.KB(); // soal kembar (kembar.js)
 const $=s=>app.querySelector(s);
 const JEDA=[1,3,7],PER_SESI=15;
@@ -16822,7 +16824,7 @@ function vSesi(){
   const lain=kid!==id,setopik=lain&&!KB().sama(id,kid),pokok=setopik?kid:id; // pokok = soal yang dicatat bila jawabannya salah
   const nasib=!lihat?"":setopik&&kurang&&B[kid]?` · soal ini muncul lagi ${tglBaca(B[kid].d)}`:e&&e.s<3&&(kurang||SS.j==="ulang")?` · muncul lagi ${tglBaca(e.d)}`:SS.j==="ulang"&&e?` · selesai diulang${e.b?", terbukti di soal baru":""}`:"";
   app.innerHTML=`<div class="tbar" id="sesi">${SS.lama?`<span class="timer" id="tm">${mmss(SS.sisa)}</span>`:""}<span class="small mut">${SS.i+1} dari ${SS.ids.length}${lihat&&SS.lama?" · timer jeda":""}</span><button class="btn" id="stop" style="margin-left:auto;min-height:40px">Selesai</button></div>
-  <div class="q dua"><div class="qa"><div class="qn qk"><span>${SUBN[q.sub]} · ${esc(TOP[q.k].t)}${SS.j==="ulang"&&!lihat?` · ulangan ke-${e?e.s+1:1} dari ${empat(soal(id),e&&e.p)?1:3}`:""}${lain?setopik?" · soal baru setopik":" · soal kembar":""}</span>${CR.tombol(kid,lihat?0:SS.t)}</div>${SS.j==="duel"?'<p class="small" style="margin:0 0 8px"><b>Dua pilihan ini bernilai 4 dan 5. Mana yang 5?</b></p>':""}<div class="qt">${qtext(q.q)}</div></div><div class="qb">${optHTML(q,SS.a,lihat)}
+  <div class="q dua"><div class="qa"><div class="qn qk"><span>${SUBN[q.sub]} · ${esc(TOP[q.k].t)}${SS.j==="ulang"&&!lihat?` · ulangan ke-${e?e.s+1:1} dari ${empat(soal(id),e&&e.p)?1:3}`:""}${lain?setopik?" · soal baru setopik":" · soal kembar":""}</span>${CR.tombol(kid,lihat?0:SS.t)}</div>${SS.j==="duel"?'<p class="small" style="margin:0 0 8px"><b>Dua pilihan ini bernilai 4 dan 5. Mana yang 5?</b></p>':""}<div class="qt">${stext(q)}</div></div><div class="qb">${optHTML(q,SS.a,lihat)}
   ${lihat?pbHTML(q,SS.a)+`<p class="small mut" style="margin:10px 0 0">${dtk((SS.w[SS.i]||0)/1000)}${SS.j==="duel"?"":` · jatah ${dtk(jatah(q.sub))}`}${nasib}</p>${SS.maju&&SS.maju[0]===SS.i?`<p class="small" style="margin:6px 0 0">Polanya sudah kamu kuasai, jadi ${SS.maju[1]} soal lain berpola sama ikut maju.</p>`:""}${kurang?sebab(pokok)+videoHTML(q)+(SS.j==="duel"?"":KB().html(pokok,true,kid)):""}`:""}</div></div>
   ${lihat?`<div class="nv"><button class="btn y" id="lanjut" style="width:100%">${SS.i+1<SS.ids.length?"Soal berikutnya":"Lihat hasil"}</button></div>`:""}`;
   ctx.tata();
@@ -16921,13 +16923,13 @@ function vUlang(){
   app.querySelectorAll("[data-g]").forEach(d=>d.ontoggle=()=>{
     const b=d.querySelector(".dbody");if(!d.open||b.innerHTML)return;
     b.innerHTML=grup[d.dataset.g].map(id=>{const q=soal(id),o=q.opts.find(x=>x.ok||x.sc===5);
-      return `<div class="q dua" style="background:var(--bg);--alas:var(--bg)"><div class="qa"><div class="qn qk"><span>${dariMana(id)} · ${B[id].n?`salah ${B[id].n} kali`:"benar tetapi ragu"} · ${B[id].d<=kini()?"sudah waktunya diulang":tglBaca(B[id].d)}</span>${CR.tombol(id)}</div><div class="qt">${qtext(q.q)}</div></div><div class="qb"><div class="opt ok"><span>${ctx.otext(o.t)}</span></div><div class="pb">${esc(q.p)}${window.BAHAS?BAHAS.html(q,null,qtext):""}</div>${sebab(id)}${videoHTML(q)}</div></div>`}).join("");
+      return `<div class="q dua" style="background:var(--bg);--alas:var(--bg)"><div class="qa"><div class="qn qk"><span>${dariMana(id)} · ${B[id].n?`salah ${B[id].n} kali`:"benar tetapi ragu"} · ${B[id].d<=kini()?"sudah waktunya diulang":tglBaca(B[id].d)}</span>${CR.tombol(id)}</div><div class="qt">${stext(q)}</div></div><div class="qb"><div class="opt ok"><span>${ctx.otext(o.t)}</span></div><div class="pb">${esc(q.p)}${window.BAHAS?BAHAS.html(q,null,qtext):""}</div>${sebab(id)}${videoHTML(q)}</div></div>`}).join("");
   });
 }
 // Data berubah dari perangkat lain: gambar ulang, kecuali layar hasil sesi yang sedang dibaca.
 function segar(){if(document.getElementById("sesi")&&SS)vSesi();else if(!document.getElementById("lagi"))rumah()}
 muat();
-return {_uji:{majukanSepola,kembarUlang,catatSesi,pilihUlang:()=>pilihUlang("")},hasilKembar,hariIni,antreMenit,bebanUlang,tambahan,menitUlang,sudahUlang,jatahMenit,antre,semuaTopik,dikuasai,kuatAwal,AMBANG,mulaiFokus,pilihFokus,mulaiUlang:()=>{const a=pilihUlang("");a.length?mulai("ulang",a):location.hash="ulang"},lanjut:()=>SS&&{j:SS.j,nama:NAMA[SS.j]},teruskan(){if(location.hash===RUMAH[SS.j])return vSesi();langsung=true;location.hash=RUMAH[SS.j]},
+return {_uji:{majukanSepola,kembarUlang,catatSesi,pilihUlang:()=>pilihUlang("")},hasilKembar,hariIni,antreMenit,bebanUlang,tambahan,menitUlang,sudahUlang,jatahMenit,antre,semuaTopik,dikuasai,kuatAwal,AMBANG,mulaiFokus,pilihFokus,mulaiUlang:()=>{const a=pilihUlang("");a.length?mulai("ulang",a):location.hash="ulang"},lanjut:()=>SS&&{j:SS.j,nama:NAMA[SS.j],i:SS.i,n:SS.ids.length,sisa:SS.sisa,t:SS.t},semuaSalah(){subU=""},teruskan(){if(location.hash===RUMAH[SS.j])return vSesi();langsung=true;location.hash=RUMAH[SS.j]},
   muat,segar,simpanMemori(){if(SS&&document.getElementById("sesi"))simpanSesi()},cepat:masuk(vCepat),ulang:masuk(vUlang),bukaCepat,tab,sebab,catat,simpan,selesaiTO,pencatat,jatah,dtk,nilai,soal,topik,dikuasai,bukti,acuan,pertama,
   tempo,aktif,selesai,terbukti,SEBAB,bank:()=>B,arsip:()=>A,log:()=>LOG,kini,geser,tglBaca,teksTgl};
 };
@@ -16938,7 +16940,7 @@ return {_uji:{majukanSepola,kembarUlang,catatSesi,pilihUlang:()=>pilihUlang("")}
 //
 // skd26-awal  {v:1, start, i nomor yang sedang dibuka, ans:{nomor: pilihan}, y:{nomor: 0 yakin, 1 ragu-ragu, 2 menebak}, w:{nomor: milidetik}, done, end, geser:[[kode tugas, tanggal lama, tanggal baru]]}
 window.TESAWAL=ctx=>{
-const {CR,app,store,esc,ask,AWL,TOP,SUBN,LT,KB,qtext,optHTML,pbHTML,videoHTML}=ctx;
+const {CR,app,store,esc,ask,AWL,TOP,SUBN,LT,KB,stext,optHTML,pbHTML,videoHTML}=ctx;
 const $=s=>app.querySelector(s);
 let W;const muat=()=>{W=store.get("skd26-awal",null)};
 const simpan=()=>store.set("skd26-awal",W);
@@ -16981,7 +16983,7 @@ function catatWaktu(){const d=detak();if(W&&!W.done&&d){const i=URUT[W.i];W.w[i]
 function soal(){
   const n=W.i,i=URUT[n],q=AWL[i];if(!q)return selesai();tampak=n;
   app.innerHTML=`<div class="tbar" id="tesawal"><span class="small"><b>Soal ${n+1}</b> <span class="mut">dari ${N}</span></span><div class="rtrack" style="flex:1;margin:0"><i style="width:${n/N*100}%"></i></div><button class="btn" id="jeda" style="min-height:40px">Lanjut nanti</button></div>
-  <div class="q dua"><div class="qa"><div class="qn qk"><span>${SUBN[q.sub]} · Tes awal</span>${CR.tombol("A"+i,W.start)}</div><div class="qt">${qtext(q.q)}</div></div><div class="qb">${optHTML(q,pilih,false)}
+  <div class="q dua"><div class="qa"><div class="qn qk"><span>${SUBN[q.sub]} · Tes awal</span>${CR.tombol("A"+i,W.start)}</div><div class="qt">${stext(q)}</div></div><div class="qb">${optHTML(q,pilih,false)}
   <div id="yk">${pilih==null?`<button class="btn o" id="tt" style="width:100%;margin-top:6px">Tidak tahu</button>`:`<p style="margin:12px 0 6px"><b>Seberapa yakin?</b></p><div class="yk3">${YAKIN.map((y,j)=>`<button class="btn ${j?"o":"y"}" data-y="${j}">${y}</button>`).join("")}</div>`}</div></div></div>`;
   app.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{catatWaktu();pilih=+b.dataset.i;ctx.tahan(soal);const y=$("#yk");if(y.getBoundingClientRect().bottom>innerHeight-70)y.scrollIntoView({block:"end",behavior:"smooth"})});
   const lanjut=(a,y)=>{catatWaktu();if(a!=null){W.ans[i]=a;}W.y[i]=y;W.i=n+1;pilih=null;if(W.i>=N)return selesai();simpan();soal();scrollTo(0,0)};
@@ -17010,7 +17012,7 @@ function hasil(){
   <div><h2>Keadaan tiap topik</h2><div class="card">${["twk","tiu","tkp"].map(s=>`<p class="small mut" style="margin:10px 0 4px;font-weight:700">${SKD[s].nama}</p>${t.filter(x=>x.sub===s).sort((a,b)=>a.t-b.t).map(x=>`<div class="at0"><span>${esc(TOP[x.k].t)}</span><span class="tag ${LV[x.t][0]}">${LV[x.t][1]}</span></div>`).join("")}`).join("")}
   <p class="small mut" style="margin:12px 0 0">${n[0]} didahulukan, ${n[1]} perlu dimantapkan, ${n[2]} sudah kuat.</p></div></div></div>
   <h2>Pembahasan</h2><p class="mut">${salah.length} soal yang salah, ragu-ragu, atau kamu tebak. Setelah membaca, uji dengan soal kembarnya.</p>
-  ${salah.map(i=>{const q=AWL[i],a=W.ans[i],y=W.y[i];return `<div class="q dua" data-aw="${i}"><div class="qa"><div class="qn qk"><span>${SUBN[q.sub]} · ${esc(TOP[q.k].t)} · ${a==null?"tidak tahu":YAKIN[y].toLowerCase()}</span>${CR.tombol("A"+i)}</div><div class="qt">${qtext(q.q)}</div></div><div class="qb">${optHTML(q,a,true)}${pbHTML(q,a)}${LT.nilai(q,a)<5?videoHTML(q)+KB.html("A"+i):""}</div></div>`}).join("")}
+  ${salah.map(i=>{const q=AWL[i],a=W.ans[i],y=W.y[i];return `<div class="q dua" data-aw="${i}"><div class="qa"><div class="qn qk"><span>${SUBN[q.sub]} · ${esc(TOP[q.k].t)} · ${a==null?"tidak tahu":YAKIN[y].toLowerCase()}</span>${CR.tombol("A"+i)}</div><div class="qt">${stext(q)}</div></div><div class="qb">${optHTML(q,a,true)}${pbHTML(q,a)}${LT.nilai(q,a)<5?videoHTML(q)+KB.html("A"+i):""}</div></div>`}).join("")}
   <button class="btn o" id="ulangTes" style="width:100%;margin-top:12px">Ulangi tes awal</button>`;
   ctx.optAsli(app).forEach(b=>b.disabled=true);
   $("#ulangTes").onclick=()=>ask("Ulangi tes awal?","Jawaban tes awal yang lama dihapus. Latihan, tryout, dan jadwal yang sudah selesai tetap ada.",[["Batal","o"],["Ulangi","y",()=>{W=null;simpan();tampil();scrollTo(0,0)}]]);
@@ -17189,9 +17191,10 @@ const mulaiBaru=k=>{try{localStorage.setItem(ULANG,JSON.stringify({...ulangan(),
 // ---------- tombol di tiap soal ----------
 const ik=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const PENSIL=ik('<path d="M4 20l1-5L16 4l4 4L9 19zM13.500 6.500l4 4"/>');
+const nama=a=>a?"Coretan, sudah ada isinya":"Coretan";
 // mulai = waktu percobaan ini dimulai. Coretan dari percobaan sebelumnya tidak langsung terlihat, supaya jawabannya tidak bocor.
-const tombol=(id,mulai)=>`<button type="button" class="crb${ada.has(id)?" ada":""}" data-cr="${esc(id)}"${mulai?` data-cm="${+mulai}"`:""}>${PENSIL}<span>Coretan</span></button>`;
-const tandai=()=>app.querySelectorAll("[data-cr]").forEach(b=>b.classList.toggle("ada",ada.has(b.dataset.cr)));
+const tombol=(id,mulai)=>`<button type="button" class="crb${ada.has(id)?" ada":""}" aria-label="${nama(ada.has(id))}" title="Coretan" data-cr="${esc(id)}"${mulai?` data-cm="${+mulai}"`:""}>${PENSIL}<span>Coretan</span></button>`;
+const tandai=()=>app.querySelectorAll("[data-cr]").forEach(b=>{const a=ada.has(b.dataset.cr);b.classList.toggle("ada",a);b.setAttribute("aria-label",nama(a))});
 app.addEventListener("click",ev=>{const b=ev.target.closest("[data-cr]");if(b)buka(b)});
 
 // ---------- papan ----------
@@ -17393,10 +17396,332 @@ gaya.textContent=`.qk{display:flex;align-items:center;justify-content:space-betw
 @media(orientation:landscape) and (max-width:600px){.crt{gap:0;padding:5px 4px}.crt s{display:none}}
 @media(min-width:700px) and (min-height:501px){.crs{padding:16px 20px}.crs .qt{font-size:18px}.cro{font-size:16px;padding:5px 8px}.crs .mat{grid-template-columns:repeat(3,72px)}.crs .mat .fig,.crs .figs .fig,.cro .fig{width:72px;height:72px}.crs .mat .fig svg,.crs .figs .fig svg,.cro .fig svg{width:60px;height:60px}.crt{gap:8px;padding:5px 14px}.crm{gap:20px}.cros:has(.fig){gap:8px}}
 @media(orientation:landscape) and (min-width:600px),(min-width:1100px){.qk>.crb{margin:0;min-height:36px}}
+/* HP: cukup ikon pensil, tanpa tulisan. Namanya tetap dibaca pembaca layar. */
+@media(max-width:599px),(max-height:500px){.crb,.qk>.crb,.km .kj .crb{width:44px;height:44px;min-height:44px;padding:0;justify-content:center;gap:0;border-radius:50%}.crb>span,.km .kj .crb>span{display:none}.crb svg{width:21px;height:21px}.qk>.crb{margin:-10px -4px -6px 0}.km .kj .crb{margin:-6px -4px 0 0}}
+@media(orientation:landscape) and (min-width:600px) and (max-height:500px){.qk>.crb{margin:0;width:40px;height:40px;min-height:40px}.km .kj .crb{margin:0}}
 @media(hover:hover){.crb:hover{border-color:var(--mut)}.ca:hover:not(:disabled){background:var(--card)}}`;
 document.head.appendChild(gaya);
 const terdaftar=daftar();
 return {tombol,sejak,mulaiBaru,kartu,_uji:{ada,memori,kerja,kunci,papan:()=>P}};
+};
+
+</script>
+<script>
+// Soal yang berisi daftar ditampilkan per baris: pernyataan bernomor, pilihan pasangan, syarat, premis, dan besaran P, Q atau X, Y, Z.
+//
+// Hanya tampilannya yang dipecah. Teks di bank soal tidak diubah, karena sidik teks itu dipakai untuk urutan pilihan jawaban,
+// jawaban yang tersimpan, soal salah, dan coretan.
+// Angka yang bukan penanda daftar tidak ikut terpotong: Pasal 18 ayat (2), "kalimat (3)", 1/(2 × 3), tanggal, desimal, deret, dan isi tabel.
+window.BARIS=(()=>{
+const SINGKAT=/(^|[\s“(])(dr|drg|Dr|Drs|Dra|Mr|Mrs|Moh|Muh|Ir|No|Prof|Hj?|KH|K\.H|Jl|St|R\.A|W\.R|H\.O\.S|[A-Z]\.[A-Z])$/;
+// Pecah menjadi kalimat. Titik pada singkatan dan gelar bukan akhir kalimat.
+function kalimat(s){
+  const r=[];let a=0;
+  for(const m of s.matchAll(/[.?!][”"]?\s+(?=[A-Z0-9“(\u0001])/g)){
+    if(m[0][0]==="."&&(SINGKAT.test(s.slice(a,m.index))||s.slice(0,m.index).endsWith("..")))continue;
+    const i=m.index+m[0].length;r.push(s.slice(a,i).trim());a=i;
+  }
+  if(a<s.length)r.push(s.slice(a).trim());return r;
+}
+const akhir=s=>{const k=kalimat(s);return k.length>1?[k.slice(0,-1).join(" "),k[k.length-1]]:[s,""]};
+const p=t=>({p:t.trim()}),rapi=t=>t.trim().replace(/[;,]$|[;,]?\s+dan$/,"");
+// Pertanyaan yang menyambung tanpa titik setelah butir terakhir, misalnya "(5) Perang Aceh Urutan yang tepat adalah ...".
+const SAMBUNG=/\s(?=(?:Urutan|Pasangan|Simpulan|Kalimat|Pernyataan|Susunan)\s[^.]*\.\.\.$)/;
+
+// ---------- butir bertanda (1), (A), atau (P) ----------
+function bertanda(s){
+  for(const awal of ["1","A","P"]){
+    const t=[];let n=awal;
+    for(const m of s.matchAll(/(“?)\((\d{1,2}|[A-Z])\)\s/g)){
+      if(m[2]!==n||/(ayat|kalimat|nomor|pernyataan|huruf|angka)\s*$/i.test(s.slice(0,m.index)))continue;
+      t.push({i:m.index,j:m.index+m[0].length,n,q:m[1]});n=awal==="1"?String(+n+1):String.fromCharCode(n.charCodeAt(0)+1);
+    }
+    if(t.length<2)continue;
+    const l=t.map((x,i)=>[`(${x.n})`,x.q+s.slice(x.j,i+1<t.length?t[i+1].i:s.length).trim()]),z=l[l.length-1];
+    let tutup="",pas=null;const c=z[1].search(/\sPilihan pasangannya: /);
+    if(c>=0){pas=z[1].slice(c).trim();z[1]=z[1].slice(0,c)}
+    else{[z[1],tutup]=akhir(z[1]);if(!tutup){const k=z[1].search(SAMBUNG);if(k>=0){tutup=z[1].slice(k).trim();z[1]=z[1].slice(0,k)}}}
+    const r=[];if(t[0].i)r.push(...(titikKoma(s.slice(0,t[0].i))||[p(s.slice(0,t[0].i))]));
+    if(!/[.?!”]$/.test(l[0][1]))z[1]=z[1].replace(/\.$/,"");
+    r.push({l:l.map(x=>[x[0],rapi(x[1])])});
+    if(pas)r.push(...pasangan(pas));if(tutup)r.push(p(tutup));
+    return r;
+  }
+  return null;
+}
+function pasangan(s){
+  // "Pilihan pasangannya: P. satu; Q. dua; R. tiga. Pasangan yang tepat adalah ..."
+  const i=s.indexOf(":")+1,[a,b]=akhir(s.slice(i).trim());
+  return [p(s.slice(0,i)),{l:a.split(/;\s+(?=[A-Z]\.\s)/).map(x=>[x.slice(0,2),x.slice(3).replace(/[.;]$/,"")])},p(b)];
+}
+// ---------- daftar bertitik koma setelah titik dua ----------
+function titikKoma(s){
+  const m=/^([^;]*?:)\s([^.;]*;.*?)\.\s+(?=[A-Z\u0001])/.exec(s);if(!m)return null;
+  const a=m[2].split(/;\s+/),r=s.slice(m[0].length);if(a.length<3)return null;
+  return [p(m[1]),{l:a.map(x=>["•",x.replace(/^dan /,"")])},...(r.trim()?[p(r)]:[])];
+}
+// ---------- besaran yang dibandingkan ----------
+function besaran(s){
+  for(const h of ["XYZ","PQR"]){
+    const t=[];for(const m of s.matchAll(/(^|[.,?]\s+(?:dan\s+)?)([PQRXYZ]) = /g))if(m[2]===h[t.length])t.push(m.index+m[1].length);
+    if(t.length<2)continue;
+    const [z,...sisa]=kalimat(s.slice(t[t.length-1])),tutup=sisa.join(" ");if(!tutup)continue;
+    return [...(t[0]?[p(s.slice(0,t[0]))]:[]),{l:t.map((i,n)=>["",(n+1<t.length?s.slice(i,t[n+1]):z).trim().replace(/[.,]$|,\s+dan$/,"")])},p(tutup)];
+  }
+  return null;
+}
+// ---------- syarat dan premis ----------
+const LATAR=/^(Peringkat 1 |Lantai 1 |Baris (depan|belakang) )/,PEMBUKA=/\b(yaitu|masing-masing|berjajar|ditumpuk|duduk dalam|berurutan dari|diadakan Senin|akan dipilih|dijadwalkan di)\b|^Tepat /;
+function butir(s,min){
+  const k=kalimat(s);if(k.length<min+1)return null;
+  const tutup=k.pop(),a=[];if(PEMBUKA.test(k[0]))a.push(k.shift());while(a.length&&LATAR.test(k[0]))a.push(k.shift());
+  return k.length<2?null:[...(a.length?[p(a.join(" "))]:[]),{l:k.map(x=>["•",x])},p(tutup)];
+}
+// ---------- pilihan atau orang yang diberi nama di depan titik dua: "X: … Y: …", "Rani: “…” Seno: “…”" ----------
+const NAMA=/^((?:(?:Pilihan|Usul|Cara|Model|Desa|Dugaan) )?(?:[A-Z]|\d|pertama|kedua|ketiga|[A-Z][a-z]+)): (?=\S)/;
+function berlabel(s){
+  const k=kalimat(s),t=k.map((x,i)=>NAMA.test(x)?i:-1).filter(i=>i>=0);
+  if(t.length<2||t[t.length-1]>=k.length-1)return null;
+  const a=t[0],z=t[t.length-1],l=t.map((i,n)=>k.slice(i,n+1<t.length?t[n+1]:z+1).join(" "));
+  return [...(a?[p(k.slice(0,a).join(" "))]:[]),{l:l.map(x=>/^[A-Z]: /.test(x)?[x.slice(0,2),x.slice(3)]:["•",x])},p(k.slice(z+1).join(" "))];
+}
+// ---------- soal bernalar dengan banyak syarat atau keterangan ----------
+const LATAR2=/^(Setiap orang mendapat|Letaknya|Acaranya|Hidangannya|Harinya) /,SEBELUM=/ dapat .*jika .*(saja|syaratnya)\.$/;
+function keterangan(s,k){
+  const a=kalimat(s),n=a.length;
+  if(k==="cer"?!/^Laba terbesar/.test(a[n-1]):n<6||(n===6&&!/yang berbeda:|^Empat pengusaha|^Seorang calon kepala desa/.test(a[0])))return null;
+  const awal=[a.shift()],tutup=[a.pop()];
+  while(LATAR2.test(a[0]))awal.push(a.shift());
+  if(SEBELUM.test(a[a.length-1]))tutup.unshift(a.pop());
+  return a.length<3?null:[p(awal.join(" ")),{l:a.map(x=>["•",x])},p(tutup.join(" "))];
+}
+// ---------- daftar bertanda koma setelah titik dua, bila butirnya cukup panjang ----------
+function koma(s){
+  const k=kalimat(s);if(k.length<2)return null;
+  for(let i=0;i<k.length-1;i++){
+    const m=/^([^:“]*[a-z]:) ([^“]+, (?:dan|atau) (?:[^,“(]|\([^)]*\))+)\.$/.exec(k[i]);if(!m)continue;
+    const a=m[2].split(/, (?:(?:dan|atau) )?(?![^(]*\))/);
+    if(a.length<3||a.length>5||a.some(x=>x.split(" ").length<3))continue;
+    return [p([...k.slice(0,i),m[1]].join(" ")),{l:a.map(x=>["•",x])},p(k.slice(i+1).join(" "))];
+  }
+  return null;
+}
+const TWK=/^(nas|int|bel|pan|uud|lem|nkri|bhi)$/;
+function teks12(s){const m=/^(Teks 1: .*?”)\s+(Teks 2: .*?”)\s+(.+)$/.exec(s);return m?[p(m[1]),p(m[2]),p(m[3])]:null}
+
+// s teks soal, k kode topik. Hasilnya [{p: paragraf} atau {l: [[tanda, isi]]}], atau null bila soalnya bukan daftar.
+function pecah(s,k){
+  if(/\n/.test(s))return null;
+  const T=[],u=s.replace(/\[\[.+?\]\]/g,x=>"\u0001"+(T.push(x)-1)+"\u0001"),ada=T.length>0;
+  const r=bertanda(u)||(k==="pk"&&besaran(u))||titikKoma(u)||teks12(u)||(!ada&&k==="ana"&&butir(u,2))||(!ada&&k==="sil"&&butir(u,2))||(!ada&&(berlabel(u)||((TWK.test(k)||k==="cer")&&keterangan(u,k))||koma(u)))||null;
+  const pulih=t=>t.replace(/\u0001(\d+)\u0001/g,(m,i)=>T[i]);
+  return r&&r.map(x=>x.l?{l:x.l.map(y=>[y[0],pulih(y[1])])}:{p:pulih(x.p)});
+}
+// q soal, f pengubah teks menjadi HTML.
+const html=(q,f,k)=>{const r=pecah(q.q,k||q.k);return r?r.map(x=>x.l?`<ul class="bl${x.l[0][0][0]==="("?" bk":x.l[0][0]==="•"?" bt":""}">${x.l.map(y=>`<li>${y[0]?`<b>${y[0]}</b>`:""}<span>${f(y[1])}</span></li>`).join("")}</ul>`:`<div class="bp">${f(x.p)}</div>`).join(""):f(q.q)};
+return {pecah,html};
+})();
+
+</script>
+<script>
+// Lanjut dari tempat terakhir: Beranda punya kartu "Lanjutkan", dan tiap menu punya tombol ke soal, materi, atau istilah yang terakhir dibuka.
+//
+// skd26x-terakhir  {p: {menu: tempat terakhirnya}, l: {topik latihan: soal terakhirnya}, h: [menu, 1 bila di bagian atas, 1 bila sesi terbuka] saat halaman ditinggalkan}
+//   tempat = {t waktu, ...}: latihan {k,id,n}  soal2024 {id,n,s saringan}  materi {k,c anak ke-,f bagian,h judul}  istilah {g,i}
+//            tryout {to,i,f}  tesawal {id}  cepat {}  ulang {g,id}  kartu {d tanggal}
+// Hanya posisi, bukan progres: tidak ikut sinkron dan tidak ikut cadangan. Jawaban dan skor tetap di kunci skd26-*.
+window.LANJUT=ctx=>{
+const {app,esc,st,LT,TA,KT,TOP,SUBN,LAT,ISTILAH,V}=ctx,KUNCI="skd26x-terakhir",LAMA=100*60000;
+const $=s=>app.querySelector(s),$$=s=>[...app.querySelectorAll(s)];
+const benda=x=>x&&typeof x==="object"&&!Array.isArray(x)?x:null;
+let D=null;try{D=benda(JSON.parse(localStorage.getItem(KUNCI)))}catch(e){}
+D=D||{};D.p=benda(D.p)||{};D.l=benda(D.l)||{};
+const simpan=()=>{try{localStorage.setItem(KUNCI,JSON.stringify(D))}catch(e){}};
+const catat=(v,x)=>{D.p[v]={...x,t:Date.now()};simpan()};
+try{history.scrollRestoration="manual"}catch(e){} // posisi dikembalikan oleh file ini
+
+// ---------- mencatat ----------
+let aktif="",tuju="",jeda=0,diam=-1; // diam = posisi gulungan setelah dilompati sendiri atau setelah soal disentuh: belum dianggap pindah
+const garis=()=>{const t=$(".tbar");return (t?t.offsetHeight:0)+8};
+const kode=q=>{const b=q.querySelector(".qn [data-cr]");return b?b.dataset.cr:""};
+const nomor=q=>{const m=/^\s*Soal (dasar \d+|\d+)/.exec((q.querySelector(".qn>span")||q).textContent);return m?m[1]:""};
+const tampak=e=>!e.closest("details:not([open])")&&e.getClientRects().length>0;
+function sekarang(s){
+  // Yang sedang dibaca: yang pinggir atasnya terlihat di sepertiga layar teratas. Kalau tidak ada, yang mengisi bagian itu.
+  const a=garis(),g=a+(innerHeight-a)*.34,r=$$(s).filter(tampak).map(e=>[e,e.getBoundingClientRect()]);
+  // Di ujung bawah halaman, soal terakhir tidak bisa digulir sampai ke atas.
+  if(s===".q"&&scrollY+innerHeight>=document.documentElement.scrollHeight-4){const z=r.filter(([,b])=>b.top<=innerHeight*.6).pop();if(z)return z[0]}
+  return (r.find(([,b])=>b.top>=a-12&&b.top<=g)||r.find(([,b])=>b.top<=g&&b.bottom>a+24)||r.find(([,b])=>b.bottom>a+24)||[])[0]||null;
+}
+const sesi=()=>!!document.getElementById("sesi");
+function rekam(q){
+  const v=aktif,soal=()=>{const e=q||sekarang(".q");return e&&kode(e)?e:null};
+  if(v==="latihan"){const e=soal();if(e){const id=kode(e);D.l[st.latTop]=id;catat(v,{k:st.latTop,id,n:nomor(e)})}}
+  else if(v==="soal2024"){const e=soal();if(e)catat(v,{id:kode(e),n:nomor(e),s:st.as})}
+  else if(v==="tryout"){
+    if(!st.ts)return;if(!st.ts.done)return catat(v,{to:st.tid});
+    const e=soal();if(e)catat(v,{to:st.tid,i:+kode(e).split("-")[1],f:st.ts.rev||"salah"});
+  }
+  else if(v==="tesawal"){if(!TA.selesai()){if(TA.mulai())catat(v,{})}else{const e=soal();if(e)catat(v,{id:kode(e)})}}
+  else if(v==="cepat"){if(sesi())catat(v,{})}
+  else if(v==="ulang"){if(sesi())return catat(v,{});const e=soal(),d=e&&e.closest("details[data-g]");if(d)catat(v,{g:d.dataset.g,id:kode(e)})}
+  else if(v==="kartu"){if(document.getElementById("kt"))catat(v,{d:LT.kini()})}
+  else if(v==="istilah"){const e=sekarang(".ist");if(e)catat(v,{g:st.istG,i:e.querySelector("b").textContent})}
+  else if(v==="materi"){
+    const d=sekarang(".mt .kol>details[open]");if(!d)return;
+    const a=garis(),k=d.id.slice(2),n=[...d.querySelector(".dbody").children],c=n.findIndex(e=>e.getClientRects().length&&e.getBoundingClientRect().bottom>a+24);
+    if(c<1)return catat(v,{k});
+    const r=n[c].getBoundingClientRect(),h=n[c].querySelector("h4");
+    catat(v,{k,c,f:Math.max(0,Math.min(.98,(a-r.top)/r.height)),h:h?h.textContent.trim():""});
+  }
+}
+const nanti=()=>{clearTimeout(jeda);jeda=setTimeout(()=>{jeda=0;if(scrollY>=60&&Math.abs(scrollY-diam)>50)rekam()},450)};
+const tuntas=()=>{if(!jeda)return;clearTimeout(jeda);jeda=0;if(scrollY>=60&&Math.abs(scrollY-diam)>50)rekam()};
+addEventListener("scroll",()=>{if(!document.documentElement.classList.contains("cr-on"))nanti()},{passive:true});
+app.addEventListener("click",ev=>{
+  const v=aktif,e=ev.target;if(e.closest("[data-lj]"))return;
+  const q=e.closest(".q");if(q&&kode(q)){diam=scrollY;rekam(q)}
+  // Tombol yang mengganti isi halaman: dicatat setelah tombolnya bekerja.
+  const m=v==="materi"&&(e.closest("[data-m]")||e.closest(".kol>details>summary")),t=v==="latihan"&&e.closest("[data-t]"),u=v==="latihan"&&e.closest("#ulang");
+  if(!m&&!t&&!u&&!/^(tryout|cepat|ulang|kartu|tesawal)$/.test(v)||q&&v!=="tryout")return;
+  setTimeout(()=>{
+    if(aktif!==v)return;
+    if(m){const d=m.dataset.m?document.getElementById("m-"+m.dataset.m):m.parentElement;if(d&&d.open)catat(v,{k:d.id.slice(2)})}
+    else if(u){delete D.l[st.latTop];catat(v,{k:st.latTop})}
+    else if(t){const id=D.l[st.latTop],e=id&&$(`.q[data-id="${id}"]`);catat(v,{k:st.latTop,...(e?{id,n:nomor(e)}:{})})}
+    else if(v==="tryout"?st.ts&&!st.ts.done:v==="tesawal"?!TA.selesai():sesi()||v==="kartu")rekam();
+  },60);
+},true);
+const tinggal=()=>{if(!aktif)return;tuntas();D.h=[aktif,scrollY<60?1:0,sesi()?1:0];simpan()};
+addEventListener("pagehide",tinggal);document.addEventListener("visibilitychange",()=>{if(document.hidden)tinggal()});
+
+// ---------- keterangan tempat ----------
+const mmss=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")};
+const sisa=t=>t.start+LAMA-Date.now();
+function berjalan(){
+  // Tryout yang waktunya masih berjalan selalu didahulukan.
+  return Object.keys(ctx.TOS).map(n=>[+n,ctx.bacaTO(+n)]).filter(([,t])=>t&&!t.done&&sisa(t)>0).sort((a,b)=>b[1].start-a[1].start)[0]||null;
+}
+function tebakan(){
+  // Belum ada catatan (baru memakai versi ini): soal pertama yang belum dijawab setelah soal terakhir yang dijawab di topik yang terbuka.
+  const a=LAT.map((q,i)=>["L"+i,q]).filter(([,q])=>q.k===st.latTop&&!q.ds),j=a.map(([id])=>ctx.latAns[id]!=null),z=j.lastIndexOf(true);
+  if(z<0)return null;const n=j.indexOf(false,z);const i=n<0?z:n;return {k:st.latTop,id:a[i][0],n:String(i+1),t:1};
+}
+// {j judul, b keterangan, s isi tombol di menunya}, atau null bila tempatnya sudah tidak ada.
+const INFO={
+  latihan(p){p=p||tebakan();if(!p||!TOP[p.k])return null;const q=p.id&&LT.soal(p.id),ada=q&&q.k===p.k&&p.n;return {p,j:`Latihan: ${TOP[p.k].t}`,b:ada?`Soal ${p.n}`:"Dari soal pertama",s:ada&&p.n!=="1"?`Lanjut ke soal ${p.n}`:""}},
+  soal2024(p){const q=p&&V.soal2024&&p.id&&LT.soal(p.id);return q?{p,j:"Pola soal 2024",b:`Soal ${p.n||""} · ${SUBN[q.sub]}`,s:p.n!=="1"?`Lanjut ke soal ${p.n}`:""}:null},
+  materi(p){return p&&TOP[p.k]?{p,j:`Materi: ${TOP[p.k].t}`,b:p.h?`Bagian “${p.h}”`:p.c?"Di tengah halaman":"Dari awal",s:`Lanjut membaca ${TOP[p.k].t}`}:null},
+  istilah(p){const g=p&&(p.g==="semua"||ISTILAH[p.g]);return g&&ISTILAH.some(x=>x.it.some(y=>y[0]===p.i))?{p,j:"Kamus istilah",b:p.i,s:`Lanjut ke istilah ${p.i}`}:null},
+  tryout(p){
+    const t=p&&ctx.TOS[p.to]&&ctx.bacaTO(p.to);if(!t)return null;
+    if(!t.done&&sisa(t)<=0)return {p,j:`Tryout ${p.to}`,b:"Waktunya habis. Buka untuk melihat hasilnya",s:""};
+    if(!t.done)return {p,j:`Tryout ${p.to}`,b:`Soal ${(t.cur||0)+1} dari 110 · `,w:t.start+LAMA,s:""};
+    return p.i>=0&&ctx.TOS[p.to][p.i]?{p,j:`Pembahasan Tryout ${p.to}`,b:`Soal ${p.i+1}`,s:p.to===st.tid?`Lanjut ke pembahasan soal ${p.i+1}`:""}:null;
+  },
+  tesawal(p){
+    if(TA.mulai())return {p:p||{t:1},j:"Tes awal",b:`Soal ${TA.sampai()+1} dari ${TA.N}`,s:""};
+    const q=TA.selesai()&&p&&p.id&&LT.soal(p.id);return q?{p,j:"Pembahasan tes awal",b:TOP[q.k].t,s:`Lanjut ke pembahasan ${TOP[q.k].t}`}:null;
+  },
+  sesi(){const s=LT.lanjut();return s?{p:D.p[s.j==="ulang"?"ulang":"cepat"]||{t:s.t},j:s.nama,b:`Soal ${Math.min(s.i+1,s.n)} dari ${s.n}${s.sisa!=null?` · sisa ${mmss(s.sisa)}`:""}`,s:""}:null},
+  ulang(p){const q=p&&p.id&&LT.bank()[p.id]&&LT.soal(p.id);return q&&q.k===p.g?{p,j:"Soal salah",b:TOP[p.g].t,s:`Lanjut ke soal ${TOP[p.g].t} yang terakhir dibaca`}:null},
+  kartu(p){return p&&p.d===LT.kini()&&!KT.beres()&&KT.hari()[0]?{p,j:"Kartu harian",b:`${KT.hari()[0]} kartu sudah dijawab hari ini`,s:""}:null}
+};
+const info=v=>{const x=INFO[v](D.p[v]);return x&&Object.assign(x,{v})};
+function urutan(){
+  const a=Object.keys(INFO).map(info).filter(Boolean).sort((x,y)=>(y.p.t||0)-(x.p.t||0)),t=berjalan();
+  if(t){const x=INFO.tryout({to:t[0]});x.v="tryout";x.to=t[0];return [x,...a.filter(y=>y.v!=="tryout")]}
+  return a;
+}
+
+// ---------- membuka ----------
+function ke(e,f){
+  // Font atau gambar yang baru termuat bisa menggeser isi, jadi posisinya diperiksa lagi selama belum digulir.
+  const y=()=>{const r=e.getBoundingClientRect();return Math.max(0,scrollY+r.top+(f||0)*r.height-garis())};
+  let p;const pas=()=>{scrollTo(0,y());p=diam=scrollY},cek=()=>{if(e.isConnected&&Math.abs(scrollY-p)<3)pas()};
+  pas();requestAnimationFrame(cek);setTimeout(cek,200);setTimeout(cek,700);
+  const s=f?null:e;if(s){s.classList.add("lj-di");setTimeout(()=>s.classList.remove("lj-di"),1600)}
+}
+const cari=id=>$$(".q").find(q=>kode(q)===id);
+function siapkan(v,p){
+  // Topik, saringan, dan paketnya dipilih dulu, sebelum halamannya digambar.
+  if(v==="latihan"){if(st.latTop!==p.k)st.latTop=p.k;if(p.id&&LT.soal(p.id).ds)st.dasar=true}
+  else if(v==="soal2024"){if(Array.isArray(p.s))st.as=p.s}
+  else if(v==="materi")st.materi=p.k;
+  else if(v==="istilah")st.istG=p.g;
+  else if(v==="tryout"){if(st.tid!==p.to||!st.ts)ctx.pickTO(p.to);if(st.ts&&st.ts.done&&p.f)st.ts.rev=p.f}
+}
+function pulihkan(v,p){
+  if(v==="latihan"||v==="tesawal"){const e=p.id&&cari(p.id);if(e)ke(e)}
+  else if(v==="soal2024"){let e=cari(p.id);if(!e){st.as=["semua","semua","semua"];V[v]();e=cari(p.id)}if(e)ke(e)}
+  else if(v==="tryout"){if(!st.ts||!st.ts.done||!(p.i>=0))return;const id=p.to+"-"+p.i;let e=cari(id);if(!e){st.ts.rev="semua";V[v]();e=cari(id)}if(e)ke(e)}
+  else if(v==="materi"){ctx.bukaTopik(p.k);const d=document.getElementById("m-"+p.k),e=d&&p.c?d.querySelector(".dbody").children[p.c]:d;if(e)ke(e,p.c?p.f:0)}
+  else if(v==="istilah"){const e=$$(".ist").find(b=>b.querySelector("b").textContent===p.i);if(e)ke(e)}
+  else if(v==="ulang"){
+    const d=$(`details[data-g="${p.g}"]`);if(!d)return;d.open=true;let n=0;
+    const t=()=>{const e=cari(p.id);if(e)ke(e);else if(++n<20&&d.isConnected)setTimeout(t,40)};t();
+  }
+  else if(v==="kartu"){const b=$("#mk");if(b&&!KT.beres())b.click()}
+}
+let tempat=null; // tempat yang dituju, dipakai setelah halamannya digambar
+function buka(v,to){
+  tuntas();
+  if(v==="sesi")return LT.lanjut()&&LT.teruskan();
+  const x=to?{p:{to}}:info(v);if(!x)return;
+  siapkan(v,x.p);tempat=x.p;tuju=v;
+  if(v==="ulang")LT.semuaSalah();
+  if(aktif===v&&location.hash==="#"+v){V[v]();sampai(v)}else location.hash=v;
+}
+app.addEventListener("click",ev=>{const b=ev.target.closest("[data-lj]");if(b)buka(b.dataset.lj,+b.dataset.lt||0)});
+
+// ---------- tampilan ----------
+const PANAH='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg>';
+function tombol(v){
+  // Di dalam menu: satu baris di bawah judul. Hilang sendiri begitu halamannya digambar ulang.
+  if(v==="ulang"&&LT.lanjut())return;
+  let x=INFO[v]&&info(v);
+  if(v==="latihan"&&D.l[st.latTop]&&(!x||x.p.k!==st.latTop)){const e=$(`.q[data-id="${D.l[st.latTop]}"]`);x=e&&{s:nomor(e)!=="1"?`Lanjut ke soal ${nomor(e)}`:"",t:e}}
+  else if(v==="latihan"&&x&&x.p.k!==st.latTop)x=null;
+  if(!x||!x.s)return;
+  const j=$(".hero")||$(".tab3")||$("h1");if(!j)return;
+  const b=document.createElement("button");b.type="button";b.className="btn o ljb";b.innerHTML=`${PANAH}<span>${esc(x.s)}</span>`;
+  if(x.t)b.onclick=ev=>{ev.stopPropagation();const d=x.t.closest("details");if(d)d.open=true;ke(x.t);rekam(x.t)};else b.dataset.lj=v;
+  j.after(b);
+}
+function pergi(){tuntas()}
+function sampai(v){
+  aktif=v;diam=-1;const p=tuju===v?tempat:null;tuju="";tempat=null;
+  if(p){pulihkan(v,p);if(v!=="kartu"&&INFO[v]&&!(v==="tryout"&&st.ts&&!st.ts.done))catat(v,{...p})}
+  else tombol(v);
+  if(v==="tryout"&&st.ts&&!st.ts.done||sesi())rekam();
+}
+function mulai(v){
+  // Halaman dimuat ulang (atau tabnya sempat ditutup Android): kembali ke tempat yang tadi, bukan ke bagian atas.
+  const h=D.h;if(!Array.isArray(h)||h[0]!==v||h[1]&&!h[2]||!INFO[v]&&v!=="cepat")return;
+  if(h[2]){if(LT.lanjut())setTimeout(()=>LT.lanjut()&&!sesi()&&location.hash==="#"+v&&LT.teruskan());return}
+  const x=v==="kartu"?null:INFO[v]&&info(v);if(!x||v==="latihan"&&x.p.k!==st.latTop)return;
+  if(v==="tryout"&&x.p.to!==st.tid)return;
+  siapkan(v,x.p);tuju=v;tempat=x.p;
+}
+let tik=null;
+function kartu(tanpa){
+  // Kartu di Beranda: tempat terakhir dengan tombol besar, lalu tempat terakhir di menu lain.
+  const a=urutan(),u=a[0];if(!u)return "";
+  const lain=a.slice(1).filter(x=>x.v!==tanpa&&x.v!=="tesawal").slice(0,3),w=u.w?`<b data-ljw="${u.w}">${mmss(u.w-Date.now())}</b>`:"";
+  const NAMA={latihan:"Latihan",soal2024:"Pola 2024",materi:"Materi",istilah:"Istilah",tryout:"Tryout",sesi:"",ulang:"Soal salah",kartu:"Kartu"};
+  if(w){clearInterval(tik);tik=setInterval(()=>{const e=$("[data-ljw]");if(!e)return clearInterval(tik);const s=+e.dataset.ljw-Date.now();e.textContent=mmss(s);if(s<=0){clearInterval(tik);e.textContent="habis"}},1000)}
+  return `<div class="card ljk"><button type="button" class="lju" data-lj="${u.v}"${u.to?` data-lt="${u.to}"`:""}><span><small>${w?"Sedang berjalan":"Terakhir kamu buka"}</small><strong>${esc(u.j)}</strong><em>${esc(u.b)}${w?`sisa ${w}`:""}</em></span><i class="btn y">Lanjutkan</i></button>
+  ${lain.length?`<div class="ljl">${lain.map(x=>`<button type="button" class="chip" data-lj="${x.v}">${esc(x.v==="latihan"||x.v==="materi"?`${NAMA[x.v]}: ${TOP[x.p.k].t}`:x.j)}${x.v==="latihan"&&x.p.n||x.v==="soal2024"?`, soal ${esc(x.p.n)}`:""}</button>`).join("")}</div>`:""}</div>`;
+}
+const gaya=document.createElement("style");
+gaya.textContent=`.ljk{padding:0;overflow:hidden}.lju{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:14px 16px;border:0;background:none;color:inherit;font:inherit;text-align:left}
+.lju>span{min-width:0;display:grid;gap:1px}.lju small{font-size:13px;font-weight:700;color:var(--mut)}.lju strong{font-size:18px;font-weight:800;line-height:1.25;overflow-wrap:anywhere}.lju em{font-style:normal;font-size:15px;color:var(--mut)}.lju em b{font-variant-numeric:tabular-nums;color:var(--ink)}.lju .btn{flex:none;font-style:normal}
+.ljl{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:0 16px 14px}.ljl .chip{background:var(--bg);font-size:14px;max-width:270px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ljb{display:flex;gap:8px;width:100%;margin:12px 0 4px;padding:8px 14px;line-height:1.3}.ljb svg{flex:none;width:18px;height:18px}.hero+.ljb{margin-top:14px}
+.q.lj-di,.ist.lj-di{outline:3px solid var(--y);outline-offset:2px}
+@media(min-width:700px) and (min-height:501px){.ljb{width:auto;display:inline-flex}.ljl{flex-wrap:wrap;overflow:visible}}`;
+document.head.appendChild(gaya);
+return {kartu,utama:()=>{const u=urutan()[0];return u?u.v:""},pergi,sampai,mulai,catat,_:{D:()=>D,urutan,info,rekam}};
 };
 
 </script>
@@ -18198,7 +18523,7 @@ function berikutnya(){
   const x=J.plan.find(y=>y.d===kini());if(!x)return null;
   const a=urutHari(x),id=a.find(id=>!usai(id)&&isi(id).buka);return {x,a,id,sisa:a.filter(id=>!usai(id))};
 }
-function kartu(){
+function kartu(tanpaSesi){
   // Bagian teratas Beranda: tugas hari ini dengan satu tombol yang langsung membuka tugas pertama.
   sinkron();
   const r=ringkas();if(r.lagi<0)return "";
@@ -18207,7 +18532,7 @@ function kartu(){
   if(!b)return `<h2>${J.plan.length&&r.d<J.plan[0].d?`Jadwal mulai ${tgl(J.plan[0].d)}`:"Hari ini libur, istirahat"}</h2><p>Kalau mau tetap ringan, cukup kartu hafalan 5 menit.</p><a class="btn o" href="#kartu" style="text-decoration:none;width:100%">Buka kartu hafalan</a>${umum}`;
   const s=ctx.LT.lanjut();
   return `<div class="row" style="justify-content:space-between;align-items:baseline"><h2 style="margin:0">Tugas hari ini</h2><span class="small mut">${b.sisa.length?`${b.a.length-b.sisa.length} dari ${b.a.length} selesai · sisa ${lama(jumlah(b.sisa))}`:"selesai semua"}</span></div>
-  ${b.id?`<button class="btn y" data-tugas="${b.id}" style="width:100%;margin:12px 0 4px;min-height:54px;font-size:17px">${s?`Lanjutkan ${esc(s.nama.toLowerCase())}`:`Mulai: ${esc(isi(b.id).a)}`}</button>`:s?`<button class="btn y" data-tugas="-" style="width:100%;margin:12px 0 4px;min-height:54px;font-size:17px">Lanjutkan ${esc(s.nama.toLowerCase())}</button>`:tambahanHTML("y")}
+  ${s&&tanpaSesi?"":b.id?`<button class="btn y" data-tugas="${b.id}" style="width:100%;margin:12px 0 4px;min-height:54px;font-size:17px">${s?`Lanjutkan ${esc(s.nama.toLowerCase())}`:`Mulai: ${esc(isi(b.id).a)}`}</button>`:s?`<button class="btn y" data-tugas="-" style="width:100%;margin:12px 0 4px;min-height:54px;font-size:17px">Lanjutkan ${esc(s.nama.toLowerCase())}</button>`:tambahanHTML("y")}
   <div class="hr" style="margin-bottom:0">${b.a.map(id=>baris(id)).join("")}</div>${catatPindah()}${umum}`;
 }
 app.addEventListener("click",ev=>{
@@ -18315,6 +18640,8 @@ function qtext(s){
     return '<div class="figs">'+inner.trim().split(/\s+/).map(fig).join("")+'</div>';
   });
 }
+// Teks soal: bila berisi daftar, tiap butirnya di baris sendiri. Dipakai semua bank soal.
+const stext=(q,k)=>BARIS.html(q,qtext,k);
 const ital=h=>h.replace(/\{i\}(.+?)\{\/i\}/g,"<i>$1</i>");
 const otext=t=>t[0]==="@"?fig(t.slice(1)):ital(esc(t));
 
@@ -18385,13 +18712,14 @@ function skorHeader(){
 function vBeranda(){
   const r=store.get("skd26-hasil",[]);const last=r[r.length-1];
   const bar=(s)=>{const d=SKD[s];return `<div class="bar"><b><span>${d.nama} <span class="legend">· ${d.soal} soal</span></span><span>${d.target} / ${d.maks}</span></b><div class="track"><i style="width:${d.target/d.maks*100}%"></i><u style="left:${d.lulus/d.maks*100}%"></u></div></div>`};
-  const sisa=JD.sisa(),aw=!TA.selesai()&&!r.length;
+  const sisa=JD.sisa(),aw=!TA.selesai()&&!r.length,utama=LJ.utama(),jk=JD.kartu(utama==="sesi");
   app.innerHTML=`
   <section class="hero ring"><div><p style="margin:0;font-weight:700">SKD CPNS 2026 · Pranata Komputer</p>
   <h1 style="margin:2px 0 0">${sisa>0?`${sisa} hari lagi menuju SKD`:sisa===0?"Hari ini SKD":"Belajar SKD CPNS 2026"}</h1>${belajarHeader()}</div>${skorHeader()}</section>
   ${SY?SY.baris():""}
-  <section class="tugasku">${JD.kartu()}</section>
-  ${aw&&TA.mulai()?`<div class="card row" style="justify-content:space-between"><span><b>Tes awal belum selesai</b><br><span class="small mut">Sudah ${TA.sampai()} dari ${TA.N} soal</span></span><a class="btn y" href="#tesawal" style="text-decoration:none">Lanjutkan</a></div>`:""}
+  ${LJ.kartu(/data-tugas=/.test(jk)?"sesi":"")}
+  <section class="tugasku">${jk}</section>
+  ${aw&&TA.mulai()&&utama!=="tesawal"?`<div class="card row" style="justify-content:space-between"><span><b>Tes awal belum selesai</b><br><span class="small mut">Sudah ${TA.sampai()} dari ${TA.N} soal</span></span><a class="btn y" href="#tesawal" style="text-decoration:none">Lanjutkan</a></div>`:""}
   <div class="papan"><div>${AN.kartu()}</div>
   <div><div class="card"><h3>${last?`Tryout terakhir: ${last.total}`:"Skor aman dan ambang batas"}</h3>${last?`<p style="margin:0 0 4px"><span class="small mut"> TWK ${last.twk} · TIU ${last.tiu} · TKP ${last.tkp} · ${esc(last.tgl)}</span></p><p>${TARGET.ket(last.total,TARGET.lolos(last))}</p>`:`<p class="mut small">Skor aman di hari H ${TARGET.aman}. Target tryout ${TARGET.to} dibuat lebih tinggi sebagai cadangan.</p>`}
   <details class="lipat"><summary><b>Target, ambang batas, dan nilai maksimal</b><span>›</span></summary><div class="bars b2">${bar("twk")}${bar("tiu")}${bar("tkp")}<p class="small mut" style="margin:0">Batang = target per tes. Garis merah = nilai ambang batas, wajib lolos semua.</p></div></details></div></div>
@@ -18433,7 +18761,8 @@ function vBeranda(){
       <li><b>Materi</b>: baca ringkasan satu topik, lalu kerjakan contoh soalnya langkah demi langkah (5 menit).</li>
       <li><b>Latihan</b>: langsung kerjakan soal topik itu. Kalau salah, <b>soal kembar</b> muncul di bawah pembahasan untuk menguji apakah kamu paham atau hanya hafal.</li>
       <li><b>Tryout</b>: kerjakan 110 soal dengan waktu 100 menit, urut dari Tryout 1. Harinya sudah diatur di menu <b>Jadwal</b>. Tandai soal yang ragu-ragu.</li>
-      <li><b>Coretan</b>: tiap soal punya tombol Coretan untuk menghitung atau menggambar. Soalnya tetap terlihat, dan coretannya tersimpan untuk soal itu di browser ini.</li>
+      <li><b>Coretan</b>: ketuk ikon pensil di tiap soal untuk menghitung atau menggambar. Soalnya tetap terlihat, dan coretannya tersimpan untuk soal itu di browser ini. Ikonnya kuning kalau sudah ada coretannya.</li>
+      <li><b>Lanjutkan</b>: Beranda selalu punya tombol ke soal, materi, atau istilah yang terakhir kamu buka. Tiap menu juga punya tombol lanjutnya sendiri.</li>
       <li><b>Pembahasan</b>: tandai penyebab tiap soal yang salah, supaya <a href="#analisis">Analisis</a> tahu apa yang harus dilatih.</li>
       <li><b>Tiap hari</b>: <a href="#kartu">Kartu harian</a> 5 menit, lalu jatah <a href="#ulang">Soal salah</a> hari itu. Paling lama 2 jam sehari, sudah termasuk semuanya.</li>
     </ol>
@@ -18460,7 +18789,7 @@ function vBeranda(){
 const ctBuka={};
 function contohHTML(k){
   const a=(window.CONTOH||{})[k];if(!a)return "";
-  return `<div class="cth"><h4>Contoh soal, langkah demi langkah</h4>${a.map((c,i)=>{const id=k+i,n=ctBuka[id]||0,t=c.l.length,ya=n>t;return `<div class="ct" data-ct="${id}">${CR.tombol("C"+id)}<div class="qt">${qtext(c.q)}</div>${n?`<ol>${c.l.slice(0,n).map(x=>`<li>${ital(esc(x))}</li>`).join("")}</ol>`:'<p class="small mut">Coba dulu di kertas atau di Coretan, lalu buka langkahnya.</p>'}${ya?`<p class="jw"><b>Jawaban: ${ital(esc(c.a))}</b></p>${c.i?`<p class="small" style="margin:6px 0 0"><b>Ingat polanya:</b> ${esc(c.i)}</p>`:""}`:`<button class="btn o" data-ctn="${id}">${n===t?"Lihat jawaban":n?`Langkah ${n+1} dari ${t}`:"Buka langkah 1"}</button>`}</div>`}).join("")}</div>`;
+  return `<div class="cth"><h4>Contoh soal, langkah demi langkah</h4>${a.map((c,i)=>{const id=k+i,n=ctBuka[id]||0,t=c.l.length,ya=n>t;return `<div class="ct" data-ct="${id}">${CR.tombol("C"+id)}<div class="qt">${stext(c,k)}</div>${n?`<ol>${c.l.slice(0,n).map(x=>`<li>${ital(esc(x))}</li>`).join("")}</ol>`:'<p class="small mut">Coba dulu di kertas atau di papan coretan (ikon pensil), lalu buka langkahnya.</p>'}${ya?`<p class="jw"><b>Jawaban: ${ital(esc(c.a))}</b></p>${c.i?`<p class="small" style="margin:6px 0 0"><b>Ingat polanya:</b> ${esc(c.i)}</p>`:""}`:`<button class="btn o" data-ctn="${id}">${n===t?"Lihat jawaban":n?`Langkah ${n+1} dari ${t}`:"Buka langkah 1"}</button>`}</div>`}).join("")}</div>`;
 }
 app.addEventListener("click",ev=>{
   const b=ev.target.closest("[data-ctn]");if(!b)return;const id=b.dataset.ctn,w=b.closest(".cth");ctBuka[id]=(ctBuka[id]||0)+1;
@@ -18550,7 +18879,7 @@ function pbHTML(q,chosen){
 const optAsli=el=>[...el.querySelectorAll('.opt')].filter(b=>!b.closest('[data-km]'));
 let dasarBuka=false;
 function vLatihan(){
-  const kartu=(q,n)=>{const ch=latAns[q.id],sh=ch!=null;return `<div class="q dua" data-id="${q.id}"><div class="qa"><div class="qn qk"><span>Soal ${n}${q.d?`<span class="g24">${DL[q.d]}</span>`:""}</span>${CR.tombol(q.id,sh?0:CR.sejak(latTop))}</div><div class="qt">${qtext(q.q)}</div></div><div class="qb">${optHTML(q,ch,sh)}${sh?pbHTML(q,ch)+(LT.nilai(q,ch)<5?LT.sebab(q.id)+VD.html(q)+KB.html(q.id,!0):""):""}</div></div>`};
+  const kartu=(q,n)=>{const ch=latAns[q.id],sh=ch!=null;return `<div class="q dua" data-id="${q.id}"><div class="qa"><div class="qn qk"><span>Soal ${n}${q.d?`<span class="g24">${DL[q.d]}</span>`:""}</span>${CR.tombol(q.id,sh?0:CR.sejak(latTop))}</div><div class="qt">${stext(q)}</div></div><div class="qb">${optHTML(q,ch,sh)}${sh?pbHTML(q,ch)+(LT.nilai(q,ch)<5?LT.sebab(q.id)+VD.html(q)+KB.html(q.id,!0):""):""}</div></div>`};
   const smua=LAT.map((q,i)=>Object.assign({id:"L"+i},q)).filter(q=>q.k===latTop);
   // Soal inti lebih dulu. Soal dasar (ds) menjadi pemanasan di bawah dan hanya dihitung kalau sudah dijawab.
   const inti=smua.filter(q=>!q.ds),dasar=smua.filter(q=>q.ds),qs=smua.filter(q=>!q.ds||latAns[q.id]!=null);
@@ -18567,7 +18896,7 @@ function vLatihan(){
   app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{latTop=b.dataset.t;dasarBuka=false;store.set("skd26-lattop",latTop);vLatihan();scrollTo(0,0)});
   const dd=$('#dasar');if(dd)dd.ontoggle=()=>{dasarBuka=dd.open};
   $('#ulang').onclick=()=>{CR.mulaiBaru(latTop);smua.forEach(q=>delete latAns[q.id]);store.set("skd26-latans",latAns);vLatihan()};
-  $('#kemat').onclick=()=>{matSub=m.sub;store.set("skd26-matsub",matSub);setTimeout(()=>bukaTopik(m.id),50)};
+  $('#kemat').onclick=()=>{matSub=m.sub;store.set("skd26-matsub",matSub);setTimeout(()=>{bukaTopik(m.id);LJ.catat("materi",{k:m.id})},50)};
   app.querySelectorAll('.q').forEach(el=>{
     const id=el.dataset.id;
     optAsli(el).forEach(b=>b.onclick=()=>{if(latAns[id]!=null)return vLatihan();latAns[id]=+b.dataset.i;store.set("skd26-latans",latAns);LT.catat(id,LT.nilai(LT.soal(id),latAns[id]));LT.simpan();lencana();const y=scrollY;tahan(vLatihan);scrollTo(0,y)});
@@ -18594,7 +18923,7 @@ function vAsli(){
    <div class="tp"><p class="small mut" style="margin:6px 0 0;font-weight:700">Lihat</p>${saring([["semua","Semua"],["belum","Belum"],["sudah","Sudah"],["salah","Salah"]],"lh",asLihat)}</div>
    ${AS.length>1?`<div class="tp"><p class="small mut" style="margin:6px 0 0;font-weight:700">Isi</p>${saring([["semua","Semua kelompok"],...AS.map(g=>[g.id,esc(g.j)])],"st",asSet)}</div>`:""}
   </div><div class="isi"><div class="card row" style="justify-content:space-between"><div><b>${dj.length} dari ${ASQ.length} dijawab</b><br><span class="small mut">${dj.filter(benar).length} jawaban terbaik</span></div>${dj.length?'<button class="btn o" id="asU">Ulangi semua</button>':""}</div>
-  ${kel.length?kel.map(({g,qs})=>`<h2 style="margin-top:22px">${esc(g.j)}</h2>${g.ket?`<p class="mut">${esc(g.ket)}${luar(g.url)?` <a href="${esc(g.url)}" target="_blank" rel="noopener">Lihat sumber</a>`:""}</p>`:""}${qs.map(q=>{const a=jwb(q),sh=a!=null,lama=g.id==="tiu-lama";n++;return `<div class="q dua" data-id="${kode(q)}"><div class="qa"><div class="qn qk"><span>Soal ${n} · ${SUBN[q.sub]} · ${lama?"Tipe lama":esc(TOP[q.k].t)}${q.d?` · ${DL[q.d]}`:""}</span>${CR.tombol(kode(q),sh?0:CR.sejak("s24"))}</div>${q.asal?`<span class="asal">${esc(q.asal)}${luar(q.url)?` · <a href="${esc(q.url)}" target="_blank" rel="noopener">sumber</a>`:""}</span>`:""}<div class="qt">${qtext(q.q)}</div></div><div class="qb">${optHTML(q,a,sh)}${sh?pbHTML(q,a)+(benar(q)||lama?"":LT.sebab(kode(q))+VD.html(q)+KB.html(kode(q),!0)):""}</div></div>`}).join("")}`).join(""):`<p class="mut">Tidak ada soal di saringan ini.</p>`}</div></div>`;
+  ${kel.length?kel.map(({g,qs})=>`<h2 style="margin-top:22px">${esc(g.j)}</h2>${g.ket?`<p class="mut">${esc(g.ket)}${luar(g.url)?` <a href="${esc(g.url)}" target="_blank" rel="noopener">Lihat sumber</a>`:""}</p>`:""}${qs.map(q=>{const a=jwb(q),sh=a!=null,lama=g.id==="tiu-lama";n++;return `<div class="q dua" data-id="${kode(q)}"><div class="qa"><div class="qn qk"><span>Soal ${n} · ${SUBN[q.sub]} · ${lama?"Tipe lama":esc(TOP[q.k].t)}${q.d?` · ${DL[q.d]}`:""}</span>${CR.tombol(kode(q),sh?0:CR.sejak("s24"))}</div>${q.asal?`<span class="asal">${esc(q.asal)}${luar(q.url)?` · <a href="${esc(q.url)}" target="_blank" rel="noopener">sumber</a>`:""}</span>`:""}<div class="qt">${stext(q)}</div></div><div class="qb">${optHTML(q,a,sh)}${sh?pbHTML(q,a)+(benar(q)||lama?"":LT.sebab(kode(q))+VD.html(q)+KB.html(kode(q),!0)):""}</div></div>`}).join("")}`).join(""):`<p class="mut">Tidak ada soal di saringan ini.</p>`}</div></div>`;
   sorot();
   const ganti=f=>{f();asDaftar=null;const y=scrollY;tahan(vAsli);scrollTo(0,LEBAR.matches?0:y)};
   app.querySelectorAll('[data-sb]').forEach(b=>b.onclick=()=>ganti(()=>{asSub=b.dataset.sb}));
@@ -18673,7 +19002,7 @@ function vTryout(){
   const answered=Object.keys(ts.ans).length,ragu=ts.r||{},nr=Object.keys(ragu).length;
   app.innerHTML=`<div class="tbar"><span class="timer" id="tm">${fmt(left())}</span><span class="small mut">${answered}/110<span class="kt"> dijawab</span></span><button class="btn" id="sel" style="margin-left:auto;min-height:40px">Selesai</button></div>
   <p class="small mut tg0" style="margin:0 0 4px">${TON[tid]}</p>
-  <div class="q dua"><div class="qa"><div class="qn qk"><span><span class="dt">Tryout ${tid} · </span>Soal ${i+1} dari 110 · ${SUBN[q.sub]}</span><span id="tq" title="Waktu di soal ini"></span>${CR.tombol(tid+"-"+i,ts.start)}</div><div class="qt">${qtext(q.q)}</div></div><div class="qb">${optHTML(q,ch,false)}</div></div>
+  <div class="q dua"><div class="qa"><div class="qn qk"><span><span class="dt">Tryout ${tid} · </span>Soal ${i+1} dari 110 · ${SUBN[q.sub]}</span><span id="tq" title="Waktu di soal ini"></span>${CR.tombol(tid+"-"+i,ts.start)}</div><div class="qt">${stext(q)}</div></div><div class="qb">${optHTML(q,ch,false)}</div></div>
   <div class="row nv" style="justify-content:space-between"><button class="btn o" id="prev" aria-label="Soal sebelumnya" ${i===0?"disabled":""}>‹</button><button class="btn ${ragu[i]?"y":"o"}" id="ragu" aria-pressed="${!!ragu[i]}" style="flex:1">Ragu-ragu</button><button class="btn" id="next">${i===109?"Lihat nomor":"Berikutnya ›"}</button></div>
   <div class="nomor"><h3 style="margin-top:18px">Nomor soal</h3>
   <p class="small mut" style="margin:0">Gelap = sudah dijawab. Kuning = ragu-ragu${nr?` (${nr} soal)`:""}.</p>
@@ -18713,7 +19042,7 @@ function vHasil(){
   <div class="card"><ul class="weak" style="list-style:none;padding:0;margin:0">${weak.map(w=>`<li><span>${SUBN[TOP[w.k].sub]} · ${esc(TOP[w.k].t)}</span><span class="row" style="flex-wrap:nowrap;flex:none"><b>${Math.round(w.pct*100)}%</b><button class="chip" data-mt="${w.k}">Materi</button><button class="chip" data-lt="${w.k}">Latih</button></span></li>`).join("")}</ul></div></section></div>
   <h2>Pembahasan</h2>
   <div class="chips"><button class="chip" data-f="salah" aria-pressed="${filt==="salah"}">Salah dan kurang maksimal</button>${nr?`<button class="chip" data-f="ragu" aria-pressed="${filt==="ragu"}">Ragu-ragu · ${nr}</button>`:""}<button class="chip" data-f="semua" aria-pressed="${filt==="semua"}">Semua soal</button></div>
-  ${items.length?items.map(({q,n,a})=>`<div class="q dua"><div class="qa"><div class="qn qk"><span>Soal ${n+1} · ${SUBN[q.sub]} · ${esc(TOP[q.k].t)}${q.d?` · ${DL[q.d]}`:""}${ts.w&&ts.w[n]?` · ${LT.dtk(ts.w[n]/1000)}`:""}${ragu[n]?" · ragu-ragu":""}</span>${CR.tombol(tid+"-"+n)}</div><div class="qt">${qtext(q.q)}</div></div><div class="qb">${optHTML(q,a,true)}${pbHTML(q,a)}${LT.nilai(q,a)<5?LT.sebab(tid+"-"+n)+VD.html(q)+KB.html(tid+"-"+n):""}</div></div>`).join(""):'<p class="mut">Semua jawabanmu sudah maksimal. Keren!</p>'}
+  ${items.length?items.map(({q,n,a})=>`<div class="q dua"><div class="qa"><div class="qn qk"><span>Soal ${n+1} · ${SUBN[q.sub]} · ${esc(TOP[q.k].t)}${q.d?` · ${DL[q.d]}`:""}${ts.w&&ts.w[n]?` · ${LT.dtk(ts.w[n]/1000)}`:""}${ragu[n]?" · ragu-ragu":""}</span>${CR.tombol(tid+"-"+n)}</div><div class="qt">${stext(q)}</div></div><div class="qb">${optHTML(q,a,true)}${pbHTML(q,a)}${LT.nilai(q,a)<5?LT.sebab(tid+"-"+n)+VD.html(q)+KB.html(tid+"-"+n):""}</div></div>`).join(""):'<p class="mut">Semua jawabanmu sudah maksimal. Keren!</p>'}
   <div class="row" style="margin-top:12px"><button class="btn y" id="lagi" style="flex:1">Ulangi tryout ini</button><button class="btn o" data-to="${tid%NTO+1}" style="flex:1">Buka Tryout ${tid%NTO+1}</button></div>`;
   app.querySelectorAll('[data-to]').forEach(b=>b.onclick=()=>{pickTO(+b.dataset.to);vTryout();scrollTo(0,0)});
   app.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{ts.rev=b.dataset.f;saveTS();vHasil()});
@@ -18733,12 +19062,12 @@ function waktuHTML(){
 }
 
 // ---------- LATIHAN CEPAT, SOAL SALAH (latih.js) dan ANALISIS, CADANGAN (analisis.js) ----------
-const bukaMateri=id=>{matSub=TOP[id].sub;store.set("skd26-matsub",matSub);location.hash="materi";setTimeout(()=>bukaTopik(id),80)};
+const bukaMateri=id=>{matSub=TOP[id].sub;store.set("skd26-matsub",matSub);location.hash="materi";setTimeout(()=>{bukaTopik(id);LJ.catat("materi",{k:id})},80)};
 const VD=VIDEO({app,esc,hash,TOP}); // tautan YouTube untuk soal TIU yang salah (video.js)
 const simpanLat=(id,a)=>{latAns[id]=a;store.set("skd26-latans",latAns)};
 const CR=CORETAN({app,esc,hash,ask,soal:id=>LT.soal(id),sinkron:()=>SY}); // papan coretan di tiap soal (coretan.js)
-const KB=KEMBARAN({CR,app,store,esc,hash,shuffle,TOP,SUBN,qtext,optHTML,pbHTML,LAT,KMB,TOS,latAns,simpanLat,bukaMateri,LT:()=>LT}); // soal kembar (kembar.js)
-const LT=LATIH({CR,KB:()=>KB,ASQ,AWL,KMB,optAsli,tandai:id=>JD.tandai(id),ruangUlang:x=>JD.ruangUlang(x),VSOAL,app,store,esc,ask,LAT,TOS,TOP,SUBN,hash,shuffle,qtext,otext,optHTML,pbHTML,videoHTML:VD.html,latAns,tata,tahan,lencana:()=>lencana(),simpanLat});
+const KB=KEMBARAN({CR,app,store,esc,hash,shuffle,TOP,SUBN,stext,optHTML,pbHTML,LAT,KMB,TOS,latAns,simpanLat,bukaMateri,LT:()=>LT}); // soal kembar (kembar.js)
+const LT=LATIH({CR,KB:()=>KB,ASQ,AWL,KMB,optAsli,tandai:id=>JD.tandai(id),ruangUlang:x=>JD.ruangUlang(x),VSOAL,app,store,esc,ask,LAT,TOS,TOP,SUBN,hash,shuffle,qtext,stext,otext,optHTML,pbHTML,videoHTML:VD.html,latAns,tata,tahan,lencana:()=>lencana(),simpanLat});
 detak=LT.pencatat();
 function muatUlang(){
   // Setelah cadangan dipulihkan atau ada data dari perangkat lain: baca ulang semua simpanan tanpa memuat ulang halaman.
@@ -18746,7 +19075,7 @@ function muatUlang(){
   latTop=store.get("skd26-lattop","nas");matSub=store.get("skd26-matsub","twk");istG=store.get("skd26-istg","semua");istHide=store.get("skd26-isthide",false);
   pickTO(store.get("skd26-tid",1));KB.muat();LT.muat();TA.muat();KT.muat();JD.muat();lencana();
 }
-const TA=TESAWAL({CR,app,store,esc,ask,AWL,TOP,SUBN,LT,KB,qtext,optHTML,pbHTML,videoHTML:VD.html,tahan,optAsli,lencana:()=>lencana(),tglPendek:d=>JD.tglPendek(d),susunJadwal:()=>JD.hasilBaru()}); // tes awal (awal.js)
+const TA=TESAWAL({CR,app,store,esc,ask,AWL,TOP,SUBN,LT,KB,stext,optHTML,pbHTML,videoHTML:VD.html,tahan,optAsli,lencana:()=>lencana(),tglPendek:d=>JD.tglPendek(d),susunJadwal:()=>JD.hasilBaru()}); // tes awal (awal.js)
 const KT=KARTUHARIAN({app,store,esc,hash,TOP,SUBN,LT,lencana:()=>lencana()}); // kartu hafalan (kartu.js)
 const AN=ANALISIS({CR,KB,TA,app,store,esc,ask,LT,TOS,TOP,latAns,bukaMateri,sinkron:()=>SY,muatUlang,susunJadwal:()=>JD.susun()});
 
@@ -18759,14 +19088,21 @@ const JD=JADWAL({hash,awal:TA,kartu:()=>KT,beranda:()=>vBeranda(),siap:()=>!SY||
 const V={tesawal:TA.tampil,kartu:KT.tampil,beranda:vBeranda,jadwal:JD.tampil,materi:vMateri,istilah:vIstilah,latihan:vLatihan,tryout:vTryout,cepat:LT.cepat,ulang:LT.ulang,analisis:AN.tampil,cadangan:AN.cadangan};
 if(AS.length)V.soal2024=vAsli;else{const a=$('nav.bot a[data-v=soal2024]');if(a)a.remove()}
 const INDUK={tesawal:"beranda",kartu:"istilah",cepat:"latihan",ulang:"latihan",soal2024:"latihan",analisis:"beranda",cadangan:"beranda"};
+// ---------- LANJUT DARI TEMPAT TERAKHIR (lanjut.js) ----------
+const LJ=LANJUT({app,esc,LT,TA,KT,TOP,SUBN,LAT,ISTILAH,TOS,V,latAns,bacaTO,pickTO,bukaTopik,st:{
+  get latTop(){return latTop},set latTop(k){latTop=k;dasarBuka=false;store.set("skd26-lattop",k)},set dasar(b){dasarBuka=b},
+  get as(){return [asSub,asLihat,asSet]},set as(a){[asSub,asLihat,asSet]=a;asDaftar=null},
+  set materi(k){matSub=TOP[k].sub;matId=k;store.set("skd26-matsub",matSub)},
+  get istG(){return istG},set istG(g){istG=g;istQ="";store.set("skd26-istg",g)},get ts(){return ts},get tid(){return tid}}});
 function lencana(){const n=LT.hariIni().length,a=document.querySelector('nav.bot a[data-v=latihan]');if(n)a.dataset.n=n>99?"99+":n;else delete a.dataset.n}
 function route(){
+  LJ.pergi();
   const v=V[location.hash.slice(1)]?location.hash.slice(1):"beranda";
   // "page" = halaman ini, "true" = menu induknya (dipakai bila menu halamannya sendiri tidak tampil di layar kecil).
   const sendiri=document.querySelector(`nav.bot a[data-v=${v}]`);
   document.querySelectorAll('nav.bot a').forEach(a=>{a.removeAttribute('aria-current');if(a===sendiri||!sendiri&&a.dataset.v===INDUK[v])a.setAttribute('aria-current','page');else if(a.dataset.v===INDUK[v])a.setAttribute('aria-current','true')});
   const sh=JD.sisa();$('#sisaH').textContent=sh>0?sh+" hari lagi":sh===0?"Hari ini ujian":"";
-  KB.lepas();lencana();V[v]();scrollTo(0,0);
+  KB.lepas();lencana();V[v]();scrollTo(0,0);LJ.sampai(v);
 }
 addEventListener('hashchange',route);
 
@@ -18791,6 +19127,7 @@ if(window.SINKRON){
     terapkan(apa){muatUlang();segar(apa)}});
   SY.mulai();
 }
+LJ.mulai(location.hash.slice(1));
 route();
 }
 </script>
