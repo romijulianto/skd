@@ -130,7 +130,18 @@ nav.bot a[aria-current] svg{background:var(--y);border-radius:8px;color:var(--yi
 .hide .tap{display:block}.tap{display:none;font-size:13px;color:var(--mut);margin-top:2px}
 .asal{display:inline-block;margin:0 0 8px;padding:2px 10px;border-radius:10px;background:var(--bg);border:1.5px solid var(--line);font-size:13px;font-weight:700}
 .taut{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:8px}.taut a{background:var(--bg);display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:12px 14px;border:2px solid var(--line);border-radius:12px;color:inherit;text-decoration:none}.taut b{color:var(--ok)}
-.hero.ring{padding:18px 16px}.hero.ring h1{font-size:clamp(26px,7vw,38px)}.tugasku{margin:0 0 18px}.tugasku .hr{border:2px solid var(--line)}
+.hero.ring{padding:18px 16px 14px;display:grid;gap:12px}.hero.ring h1{font-size:clamp(26px,7vw,38px)}
+/* Skor sekarang dan target di header Beranda. Batang penuh = target tercapai, garis merah = ambang batas. */
+.skr{display:grid;gap:8px;font-variant-numeric:tabular-nums}.skr b{font-weight:800;white-space:nowrap}.skr small{font-size:14px;font-weight:600}
+.skr .tot{display:flex;justify-content:space-between;align-items:baseline;font-weight:700}.skr .tot b{font-size:24px;line-height:1.1}.skr .tot small{font-size:16px}
+.skr .tiga{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,2.4vw,16px)}.skr .tiga small{font-size:13px;letter-spacing:-.01em}.skr .tiga b:has(>small:first-child){white-space:normal}.skr .tiga span{display:block;font-size:13px;font-weight:700}.skr .tiga b{font-size:18px;line-height:1.25}
+.skr .tot.kc b{font-size:18px}.skr .tot.kc small{font-size:14px}.hero .tuj{margin:2px 0 8px;font-size:14px;font-weight:600}
+.hero.ring>.skr{border-top:2px solid rgba(16,20,24,.16);padding-top:10px}
+.skr .track{height:8px}.skr p{margin:0;font-size:13px;line-height:1.4;font-weight:600}
+@media(max-width:350px),(max-width:799px) and (min-width:700px),(max-width:759px) and (max-height:500px){.skr .nw{display:none}}
+@media(min-width:600px) and (max-width:799px) and (orientation:landscape),(min-width:700px) and (max-width:799px){.hero.ring{gap:16px!important}.hero.ring>.skr{padding-left:16px!important}.hero.ring h1{font-size:25px!important}.skr .tot.kc small{font-size:12.5px;letter-spacing:-.01em}}
+@media(max-width:759px) and (max-height:500px){.hero.ring>div>p:first-child,.skr .tot.kc small{display:none}}
+@media(max-height:500px){.hero.ring{padding:8px 16px!important;margin-bottom:8px}.skr{gap:5px}.hero .tuj{margin:0 0 4px;font-size:13px}.skr .tot b{font-size:20px}.skr .tiga b{font-size:16px;line-height:1.15}.skr p{font-size:12px;line-height:1.3}}.tugasku{margin:0 0 18px}.tugasku .hr{border:2px solid var(--line)}
 .lipat{background:transparent;margin:0}.lipat summary{padding:10px 0;min-height:44px;align-items:center}.lipat summary b{font-size:15px}.b2{margin:4px 0 0}.b2 .legend{color:var(--mut)}.b2 .track{background:var(--line)}.b2 .track i{background:var(--ink)}
 .cth{margin:14px 0}.cth>h4{margin:0 0 6px;font-size:16px}.ct{border:2px solid var(--line);border-radius:12px;padding:12px;margin:8px 0;background:var(--bg)}.ct .qt{font-size:16px;margin-bottom:8px}.ct ol{padding-left:22px;margin:0 0 10px}.ct li{margin:.4em 0}.ct .jw{margin:0;padding:8px 12px;border-radius:8px;background:var(--okbg)}.ct .btn{min-height:44px}
 .weak .chip{min-height:36px;padding:0 10px;font-size:14px}
@@ -143,7 +154,7 @@ nav.bot a[aria-current] svg{background:var(--y);border-radius:8px;color:var(--yi
  nav.bot{top:0;right:auto;width:76px;border-top:0;border-right:1px solid var(--line);grid-template-columns:none;grid-auto-rows:minmax(0,68px);align-content:center;padding:0}
  nav.bot a{min-height:0}
  nav.bot a[data-n]::after{top:0;left:calc(50% + 3px)}
- .hero{padding:20px 16px 18px}
+ .hero{padding:20px 16px 18px}.hero.ring{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:28px;align-items:center;padding:14px 16px}.hero.ring>.skr{border-top:0;padding-top:0;border-left:2px solid rgba(16,20,24,.16);padding-left:28px}
  .hero.dua{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}.hero.dua .bars{margin-top:0}
  .res{grid-template-columns:repeat(3,minmax(0,1fr))}.rs .top{flex-wrap:wrap;gap:4px}
  .kol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}.kol>*{margin:0}.kol>:is(details[open],h3,.bd){grid-column:1/-1}
@@ -275,7 +286,7 @@ nav.bot a[aria-current] svg{background:var(--y);border-radius:8px;color:var(--yi
 // Progres bawaan untuk versi web publik. Dipasang build.mjs sebelum skrip lain.
 // Digabung sekali per salinan progres: jawaban yang sudah ada di browser ini tetap dipakai, yang belum ada diisi dari salinan.
 {
-const BAWAAN={"aplikasi":"skd26","versi":1,"dibuat":"2026-12-28T22:14:30.573Z","data":{"skd26-latans":{"L0":0,"L1":3,"L115":2,"L2":0,"L3":4,"L32":0,"L33":2,"L34":0,"L35":0,"L36":0,"L94":4},"skd26-bank":{"L115":{"h":"s0o5lq","s":0,"d":"2026-12-29","n":1,"p":0,"c":"h"},"L33":{"h":"4e76l3","s":1,"d":"2026-12-31","n":1,"p":5,"c":"h"},"L34":{"h":"bqx42x","s":0,"d":"2026-12-29","n":2,"p":0,"c":"h"},"L35":{"h":"fub6uu","s":1,"d":"2026-12-31","n":1,"p":5,"c":"h"},"L36":{"h":"c4zkwj","s":0,"d":"2026-12-29","n":3,"p":0,"c":"h"}},"skd26-tugas":{"I:0":"2026-12-28","K:nas":"2026-12-28","K:sil":"2026-12-28"},"skd26-skor":{},"skd26-hasil":[],"skd26-arsip":[],"skd26-log":[{"j":"ulang","t":1798429048463,"ids":["L33","L34","L35"],"p":[5,0,5],"w":[14,25,40],"dari":4},{"j":"ulang","t":1798448882931,"ids":["L36"],"p":[0],"w":[10],"dari":1}],"skd26-jadwal":{"h":"2027-02-02","pasti":false,"libur":0,"plan":[{"d":"2026-12-28","t":["K:sil","K:nas","I:0"],"l":["K:pel","K:ana","K:int","I:1"]},{"d":"2026-12-29","t":["K:pel","K:ana","K:int","I:1","K:ind","K:jej"]},{"d":"2026-12-30","t":["K:bel","I:2","K:hit","K:pan","K:sos","I:3"]},{"d":"2026-12-31","t":["K:der","K:uud","K:pk","I:4","K:tik","K:lem"]},{"d":"2027-01-01","t":["K:snl","I:5","K:nkri","K:tab","K:pro","I:6","K:bhi"]},{"d":"2027-01-02","t":["K:cer","K:rad","I:7","K:bhs","K:fig"]},{"d":"2027-01-04","t":["T:1","R:1"]},{"d":"2027-01-05","t":["T:2","R:2"]},{"d":"2027-01-06","t":["T:3","R:3"]},{"d":"2027-01-07","t":["T:4","R:4"]},{"d":"2027-01-08","t":["T:5","R:5"]},{"d":"2027-01-09","t":["T:6","R:6"]},{"d":"2027-01-11","t":["T:7"]},{"d":"2027-01-12","t":["R:7","U:2027-01-12"]},{"d":"2027-01-13","t":["T:8","R:8"]},{"d":"2027-01-14","t":["T:9","R:9"]},{"d":"2027-01-15","t":["T:10","R:10"]},{"d":"2027-01-16","t":["T:11","R:11"]},{"d":"2027-01-18","t":["T:12","R:12"]},{"d":"2027-01-19","t":["T:13","R:13"]},{"d":"2027-01-20","t":["T:14"]},{"d":"2027-01-21","t":["R:14","U:2027-01-21"]},{"d":"2027-01-22","t":["T:15","R:15"]},{"d":"2027-01-23","t":["T:16","R:16"]},{"d":"2027-01-25","t":["T:17","R:17"]},{"d":"2027-01-26","t":["T:18","R:18"]},{"d":"2027-01-27","t":["T:19","R:19"]},{"d":"2027-01-28","t":["T:20"]},{"d":"2027-01-29","t":["R:20","U:2027-01-29"]},{"d":"2027-01-30","t":["U:2027-01-30"]},{"d":"2027-02-01","t":["X:istilah","X:siap"]}],"o":224},"skd26-tid":1}},VERSI="Versi file 30 Des 11.49 WIB · Berisi progres 29 Des 05.14 WIB";
+const BAWAAN={"aplikasi":"skd26","versi":1,"dibuat":"2026-12-28T22:14:30.573Z","data":{"skd26-latans":{"L0":0,"L1":3,"L115":2,"L2":0,"L3":4,"L32":0,"L33":2,"L34":0,"L35":0,"L36":0,"L94":4},"skd26-bank":{"L115":{"h":"s0o5lq","s":0,"d":"2026-12-29","n":1,"p":0,"c":"h"},"L33":{"h":"4e76l3","s":1,"d":"2026-12-31","n":1,"p":5,"c":"h"},"L34":{"h":"bqx42x","s":0,"d":"2026-12-29","n":2,"p":0,"c":"h"},"L35":{"h":"fub6uu","s":1,"d":"2026-12-31","n":1,"p":5,"c":"h"},"L36":{"h":"c4zkwj","s":0,"d":"2026-12-29","n":3,"p":0,"c":"h"}},"skd26-tugas":{"I:0":"2026-12-28","K:nas":"2026-12-28","K:sil":"2026-12-28"},"skd26-skor":{},"skd26-hasil":[],"skd26-arsip":[],"skd26-log":[{"j":"ulang","t":1798429048463,"ids":["L33","L34","L35"],"p":[5,0,5],"w":[14,25,40],"dari":4},{"j":"ulang","t":1798448882931,"ids":["L36"],"p":[0],"w":[10],"dari":1}],"skd26-jadwal":{"h":"2027-02-02","pasti":false,"libur":0,"plan":[{"d":"2026-12-28","t":["K:sil","K:nas","I:0"],"l":["K:pel","K:ana","K:int","I:1"]},{"d":"2026-12-29","t":["K:pel","K:ana","K:int","I:1","K:ind","K:jej"]},{"d":"2026-12-30","t":["K:bel","I:2","K:hit","K:pan","K:sos","I:3"]},{"d":"2026-12-31","t":["K:der","K:uud","K:pk","I:4","K:tik","K:lem"]},{"d":"2027-01-01","t":["K:snl","I:5","K:nkri","K:tab","K:pro","I:6","K:bhi"]},{"d":"2027-01-02","t":["K:cer","K:rad","I:7","K:bhs","K:fig"]},{"d":"2027-01-04","t":["T:1","R:1"]},{"d":"2027-01-05","t":["T:2","R:2"]},{"d":"2027-01-06","t":["T:3","R:3"]},{"d":"2027-01-07","t":["T:4","R:4"]},{"d":"2027-01-08","t":["T:5","R:5"]},{"d":"2027-01-09","t":["T:6","R:6"]},{"d":"2027-01-11","t":["T:7"]},{"d":"2027-01-12","t":["R:7","U:2027-01-12"]},{"d":"2027-01-13","t":["T:8","R:8"]},{"d":"2027-01-14","t":["T:9","R:9"]},{"d":"2027-01-15","t":["T:10","R:10"]},{"d":"2027-01-16","t":["T:11","R:11"]},{"d":"2027-01-18","t":["T:12","R:12"]},{"d":"2027-01-19","t":["T:13","R:13"]},{"d":"2027-01-20","t":["T:14"]},{"d":"2027-01-21","t":["R:14","U:2027-01-21"]},{"d":"2027-01-22","t":["T:15","R:15"]},{"d":"2027-01-23","t":["T:16","R:16"]},{"d":"2027-01-25","t":["T:17","R:17"]},{"d":"2027-01-26","t":["T:18","R:18"]},{"d":"2027-01-27","t":["T:19","R:19"]},{"d":"2027-01-28","t":["T:20"]},{"d":"2027-01-29","t":["R:20","U:2027-01-29"]},{"d":"2027-01-30","t":["U:2027-01-30"]},{"d":"2027-02-01","t":["X:istilah","X:siap"]}],"o":224},"skd26-tid":1}},VERSI="Versi file 30 Des 13.46 WIB · Berisi progres 29 Des 05.14 WIB";
 let L=null,pesan="";
 try{window.localStorage.getItem("skd26-tid");L=window.localStorage}catch(e){
   // Pratinjau tanpa penyimpanan (misalnya di dalam aplikasi lain): simpan di memori supaya progres tetap tampil.
@@ -16917,7 +16928,7 @@ function vUlang(){
 function segar(){if(document.getElementById("sesi")&&SS)vSesi();else if(!document.getElementById("lagi"))rumah()}
 muat();
 return {_uji:{majukanSepola,kembarUlang,catatSesi,pilihUlang:()=>pilihUlang("")},hasilKembar,hariIni,antreMenit,bebanUlang,tambahan,menitUlang,sudahUlang,jatahMenit,antre,semuaTopik,dikuasai,kuatAwal,AMBANG,mulaiFokus,pilihFokus,mulaiUlang:()=>{const a=pilihUlang("");a.length?mulai("ulang",a):location.hash="ulang"},lanjut:()=>SS&&{j:SS.j,nama:NAMA[SS.j]},teruskan(){if(location.hash===RUMAH[SS.j])return vSesi();langsung=true;location.hash=RUMAH[SS.j]},
-  muat,segar,simpanMemori(){if(SS&&document.getElementById("sesi"))simpanSesi()},cepat:masuk(vCepat),ulang:masuk(vUlang),bukaCepat,tab,sebab,catat,simpan,selesaiTO,pencatat,jatah,dtk,nilai,soal,topik,bukti,acuan,pertama,
+  muat,segar,simpanMemori(){if(SS&&document.getElementById("sesi"))simpanSesi()},cepat:masuk(vCepat),ulang:masuk(vUlang),bukaCepat,tab,sebab,catat,simpan,selesaiTO,pencatat,jatah,dtk,nilai,soal,topik,dikuasai,bukti,acuan,pertama,
   tempo,aktif,selesai,terbukti,SEBAB,bank:()=>B,arsip:()=>A,log:()=>LOG,kini,geser,tglBaca,teksTgl};
 };
 
@@ -16936,7 +16947,8 @@ const YAKIN=["Yakin","Ragu-ragu","Menebak"];
 const terisi=()=>W?Object.keys(W.y||{}).length+(W.x||[]).length:0;
 // Urutan soal dicampur supaya tiga tes berselang-seling, tetapi sama di semua perangkat.
 const URUT=(()=>{const g={twk:[],tiu:[],tkp:[]};AWL.forEach((q,i)=>g[q.sub].push(i));const r=[];["twk","tiu","tkp"].forEach(s=>g[s].forEach((i,n)=>r.push([(n+.5)/g[s].length,i])));return r.sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(x=>x[1])})();
-let tik=null,pilih=null;const detak=LT.pencatat();
+let tik=null,pilih=null,tampak=-1; // tampak = nomor yang sedang terlihat di layar
+const detak=LT.pencatat();
 
 function tingkat(i){
   // Satu soal hanya petunjuk awal. Tepat karena menebak tidak dihitung kuat.
@@ -16967,7 +16979,7 @@ function pembuka(){
 }
 function catatWaktu(){const d=detak();if(W&&!W.done&&d){const i=URUT[W.i];W.w[i]=(W.w[i]||0)+d}}
 function soal(){
-  const n=W.i,i=URUT[n],q=AWL[i];if(!q)return selesai();
+  const n=W.i,i=URUT[n],q=AWL[i];if(!q)return selesai();tampak=n;
   app.innerHTML=`<div class="tbar" id="tesawal"><span class="small"><b>Soal ${n+1}</b> <span class="mut">dari ${N}</span></span><div class="rtrack" style="flex:1;margin:0"><i style="width:${n/N*100}%"></i></div><button class="btn" id="jeda" style="min-height:40px">Lanjut nanti</button></div>
   <div class="q dua"><div class="qa"><div class="qn">${SUBN[q.sub]} · Tes awal</div><div class="qt">${qtext(q.q)}</div></div><div class="qb">${optHTML(q,pilih,false)}
   <div id="yk">${pilih==null?`<button class="btn o" id="tt" style="width:100%;margin-top:6px">Tidak tahu</button>`:`<p style="margin:12px 0 6px"><b>Seberapa yakin?</b></p><div class="yk3">${YAKIN.map((y,j)=>`<button class="btn ${j?"o":"y"}" data-y="${j}">${y}</button>`).join("")}</div>`}</div></div></div>`;
@@ -17008,7 +17020,10 @@ gaya.textContent=`#yk{scroll-margin-bottom:calc(80px + env(safe-area-inset-botto
 .at0{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 0;border-top:1px solid var(--line)}.at0 .tag{flex:none}.at0:first-of-type{border-top:0}`;
 document.head.appendChild(gaya);
 muat();
-return {muat,tampil,menit:JATAH,selesai:()=>!!(W&&W.done),mulai:()=>!!W&&!W.done&&W.i>0,sampai:()=>W?W.i:0,N,segar(){if(!document.getElementById("tesawal"))tampil()}};
+return {muat,tampil,menit:JATAH,selesai:()=>!!(W&&W.done),mulai:()=>!!W&&!W.done&&W.i>0,sampai:()=>W?W.i:0,N,segar(){
+  // Perangkat lain sudah melangkah lebih jauh atau sudah selesai: ikuti, supaya jawabannya tidak tertimpa.
+  if(!document.getElementById("tesawal")||!W||W.done||W.i!==tampak){pilih=null;tampil()}
+}};
 };
 
 </script>
@@ -17163,7 +17178,7 @@ document.head.appendChild(gaya);
 
 // ---------- hitungan ----------
 function skor(x){const r={twk:0,tiu:0,tkp:0};TOS[x.to].forEach((q,i)=>r[q.sub]+=+x.p[i]||0);r.total=r.twk+r.tiu+r.tkp;return r}
-function rata(a){const r={twk:0,tiu:0,tkp:0,total:0};a.map(skor).forEach(s=>Object.keys(r).forEach(k=>r[k]+=s[k]/a.length));Object.keys(r).forEach(k=>r[k]=Math.round(r[k]));return r}
+function rata(a){const r={twk:0,tiu:0,tkp:0,total:0};a.map(skor).forEach(s=>Object.keys(r).forEach(k=>r[k]+=s[k]/a.length));Object.keys(r).forEach(k=>r[k]=Math.round(r[k]));r.total=r.twk+r.tiu+r.tkp;return r} // total = jumlah angka yang tampil
 function tkp(){
   // Per aspek: jumlah jawaban bernilai 5, 4, dan 3 ke bawah, serta poin yang hilang.
   const r={},b=LT.bukti().filter(x=>x.q.sub==="tkp");
@@ -17445,7 +17460,9 @@ function cadangan(){
 }
 // Dipakai sinkron: bentuk satu kunci simpanan harus benar sebelum ditulis.
 const sah=(k,v)=>{const f=BENTUK.find(b=>b[0].test(k.slice(AWALAN.length)));return !!f&&f[1](v)&&aman(v)};
-return {tampil,cadangan,kartu,ingatkan,tanyaReset,sah};
+// Capaian skor untuk header Beranda. Angkanya sama dengan halaman Analisis: rata-rata paling banyak 3 tryout terakhir. Belum ada tryout = null.
+const capaian=()=>{const a=LT.acuan(),h=store.get("skd26-hasil",[]).slice(-1)[0];return a.length?{...rata(a),n:a.length}:h?{twk:h.twk,tiu:h.tiu,tkp:h.tkp,total:h.total,n:0}:null};
+return {tampil,cadangan,kartu,ingatkan,tanyaReset,sah,capaian};
 };
 
 </script>
@@ -17922,7 +17939,7 @@ function kartu(){
   // Bagian teratas Beranda: tugas hari ini dengan satu tombol yang langsung membuka tugas pertama.
   sinkron();
   const r=ringkas();if(r.lagi<0)return "";
-  const b=berikutnya(),umum=`<p class="small mut" style="margin:10px 0 0">Progres ${r.pct}%${r.telat.length?` · telat ${r.telat.length} tugas, sudah dibagi ulang`:""}${r.cad<0?` · kurang ${-r.cad} hari belajar`:""} · <a href="#jadwal">Lihat jadwal lengkap</a></p>`;
+  const b=berikutnya(),umum=`<p class="small mut" style="margin:10px 0 0">${r.telat.length?`Telat ${r.telat.length} tugas, sudah dibagi ulang · `:""}${r.cad<0?`Kurang ${-r.cad} hari belajar · `:""}<a href="#jadwal">Lihat jadwal lengkap</a></p>`;
   if(r.lagi===0)return `<h2>${J.pasti?"Hari ini SKD. Semoga lancar!":"Isi tanggal SKD-mu"}</h2><a class="btn y" href="#jadwal" style="text-decoration:none;width:100%">Buka jadwal</a>`;
   if(!b)return `<h2>${J.plan.length&&r.d<J.plan[0].d?`Jadwal mulai ${tgl(J.plan[0].d)}`:"Hari ini libur, istirahat"}</h2><p>Kalau mau tetap ringan, cukup kartu hafalan 5 menit.</p><a class="btn o" href="#kartu" style="text-decoration:none;width:100%">Buka kartu hafalan</a>${umum}`;
   const s=ctx.LT.lanjut();
@@ -17941,7 +17958,12 @@ app.addEventListener("click",ev=>{
 // Halaman yang dibiarkan terbuka semalaman ikut berganti hari.
 let hariTampil=kini();
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&kini()!==hariTampil){hariTampil=kini();if(location.hash==="#jadwal")tampil();else if(!location.hash||location.hash==="#beranda")ctx.beranda()}});
-return {ruangUlang,tampil:()=>{pekan=null;terbuka.clear();tampil()},kartu,sisa(){sinkron();return ringkas().lagi},muat,tglPendek,
+return {
+  // Tryout berikutnya di jadwal: {n nomor paket, d tanggal}, atau null.
+  tryoutDepan(){for(const x of J?J.plan:[])if(x.d>=kini()&&x.d<J.h){const id=x.t.find(i=>/^T:/.test(i)&&!beres(i));if(id)return {n:+id.slice(2),d:x.d}}return null},
+  // Untuk header Beranda: progres belajar (tugas jadwal yang selesai, dihitung dari menitnya), posisi menurut jadwal, dan tanggal ujian.
+  ringkasan(){sinkron();const r=ringkas(),t=kePadaTgl(J.h);return {pct:r.pct,jadwal:r.lagi>1&&r.target>0&&r.target<100?r.target:0,lagi:r.lagi,pasti:!!J.pasti,tgl:J.pasti?tgl(J.h,1):`${t.getDate()} ${BLN[t.getMonth()]} ${t.getFullYear()}`}},
+  ruangUlang,tampil:()=>{pekan=null;terbuka.clear();tampil()},kartu,sisa(){sinkron();return ringkas().lagi},muat,tglPendek,
   tandai(id){if(!beres(id)){P[id]=kini();simpan()}},
   // Setelah tes awal atau tryout selesai: sisa jadwal disusun ulang memakai hasil itu. Mengembalikan topik yang tanggalnya berubah.
   hasilBaru(){
@@ -18082,19 +18104,34 @@ const CONF=[
  ["TWK",75,"Sekarang didominasi kasus dan penalaran seperti laporan peserta. Isu terkini saat ujian tidak bisa diprediksi."],
  ["TIU",70,"Soal sulitnya perlu mencoba beberapa kemungkinan, dan figural memakai sampai empat pola sekaligus. Gambar figural asli tetap lebih beragam."]
 ];
+// Header Beranda: sisa hari, progres belajar, lalu skor.
+// Skor sekarang, target, dan pembagiannya per tes. Sebelum ada tryout tidak ada angka skor: yang tampil jumlah topik yang sudah dikuasai.
+function belajarHeader(){
+  // Progres belajar = tugas jadwal yang selesai. Sengaja dipisah dari skor.
+  const r=JD.ringkasan();if(r.lagi<0)return "";
+  return `<p class="tuj">${r.tgl}${r.pasti?"":" (tanggal sementara)"}</p><div class="skr"><div><div class="tot kc"><span>Progres belajar</span><b>${r.pct}%${r.jadwal?`<small> · jadwalnya ${r.jadwal}%</small>`:""}</b></div><div class="track"><i style="width:${r.pct}%"></i></div></div></div>`;
+}
+function skorHeader(){
+  const c=AN.capaian(),S=["twk","tiu","tkp"],T=c?null:LT.semuaTopik(),depan=c?null:JD.tryoutDepan();
+  const batang=(v,t,l)=>`<div class="track"><i style="width:${Math.min(100,v/t*100)}%"></i>${l?`<u style="left:${l/t*100}%"></u>`:""}</div>`;
+  const kurang=c?S.filter(s=>c[s]<SKD[s].lulus).map(s=>SKD[s].nama):[];
+  return `<div class="skr"><div><div class="tot"><span>Skor<span class="nw"> sekarang</span> / target</span><b>${c?c.total:`<small>belum ada</small>`}<small> / ${TARGET.to}</small></b></div>${c?batang(c.total,TARGET.to):""}</div>
+  <div class="tiga">${S.map(s=>{const d=SKD[s],t=T&&T.filter(x=>x.sub===s);return `<div><span>${d.nama}</span><b>${c?`${c[s]}<small> / ${d.target}</small>`:`<small>Target</small> ${d.target}`}</b>${c?batang(c[s],d.target,d.lulus):`<span>${t.filter(LT.dikuasai).length} dari ${t.length} topik</span>`}</div>`}).join("")}</div>
+  <p>${c?`${c.n>1?`Rata-rata ${c.n} tryout terakhir.`:c.n?"Dari tryout pertamamu.":"Dari tryout terakhirmu."} ${kurang.length?`${kurang.join(kurang.length>2?", ":" dan ")} di bawah ambang batas (garis merah).`:"Garis merah = ambang batas."}`:`Skor terisi setelah Tryout ${depan?`${depan.n}, ${JD.tglPendek(depan.d)}`:"1"}. Sementara ini: topik yang sudah dikuasai.`}</p></div>`;
+}
 function vBeranda(){
   const r=store.get("skd26-hasil",[]);const last=r[r.length-1];
   const bar=(s)=>{const d=SKD[s];return `<div class="bar"><b><span>${d.nama} <span class="legend">· ${d.soal} soal</span></span><span>${d.target} / ${d.maks}</span></b><div class="track"><i style="width:${d.target/d.maks*100}%"></i><u style="left:${d.lulus/d.maks*100}%"></u></div></div>`};
   const sisa=JD.sisa(),aw=!TA.selesai()&&!r.length;
   app.innerHTML=`
-  <section class="hero ring"><p style="margin:0;font-weight:700">SKD CPNS 2026 · Pranata Komputer</p>
-  <h1 style="margin:2px 0 0">${sisa>0?`${sisa} hari lagi menuju SKD`:sisa===0?"Hari ini SKD":"Belajar SKD CPNS 2026"}</h1></section>
+  <section class="hero ring"><div><p style="margin:0;font-weight:700">SKD CPNS 2026 · Pranata Komputer</p>
+  <h1 style="margin:2px 0 0">${sisa>0?`${sisa} hari lagi menuju SKD`:sisa===0?"Hari ini SKD":"Belajar SKD CPNS 2026"}</h1>${belajarHeader()}</div>${skorHeader()}</section>
   ${SY?SY.baris():""}
   <section class="tugasku">${JD.kartu()}</section>
   ${aw&&TA.mulai()?`<div class="card row" style="justify-content:space-between"><span><b>Tes awal belum selesai</b><br><span class="small mut">Sudah ${TA.sampai()} dari ${TA.N} soal</span></span><a class="btn y" href="#tesawal" style="text-decoration:none">Lanjutkan</a></div>`:""}
   <div class="papan"><div>${AN.kartu()}</div>
-  <div><div class="card"><h3>Target tryout ${TARGET.to}</h3>${last?`<p style="margin:0 0 4px"><b>Tryout terakhir: ${last.total}</b> <span class="small mut">· TWK ${last.twk} · TIU ${last.tiu} · TKP ${last.tkp} · ${esc(last.tgl)}</span></p><p>${TARGET.ket(last.total,TARGET.lolos(last))}</p>`:`<p class="mut small">Belum ada tryout. Skor aman di hari H ${TARGET.aman}, sisanya cadangan.</p>`}
-  <details class="lipat"><summary><b>Pembagian target per tes</b><span>›</span></summary><div class="bars b2">${bar("twk")}${bar("tiu")}${bar("tkp")}<p class="small mut" style="margin:0">Batang = target per tes. Garis merah = nilai ambang batas, wajib lolos semua.</p></div></details></div></div>
+  <div><div class="card"><h3>${last?`Tryout terakhir: ${last.total}`:"Skor aman dan ambang batas"}</h3>${last?`<p style="margin:0 0 4px"><span class="small mut"> TWK ${last.twk} · TIU ${last.tiu} · TKP ${last.tkp} · ${esc(last.tgl)}</span></p><p>${TARGET.ket(last.total,TARGET.lolos(last))}</p>`:`<p class="mut small">Skor aman di hari H ${TARGET.aman}. Target tryout ${TARGET.to} dibuat lebih tinggi sebagai cadangan.</p>`}
+  <details class="lipat"><summary><b>Target, ambang batas, dan nilai maksimal</b><span>›</span></summary><div class="bars b2">${bar("twk")}${bar("tiu")}${bar("tkp")}<p class="small mut" style="margin:0">Batang = target per tes. Garis merah = nilai ambang batas, wajib lolos semua.</p></div></details></div></div>
   ${AS.length?`<div><div class="card"><h3>Pola soal 2024</h3><p class="mut small">${esc(SKD2024.ket)}</p><a class="btn o" href="#soal2024" style="text-decoration:none;width:100%">Buka ${ASQ.length} soal</a></div></div>`:""}
   <div>${AN.ingatkan()}</div></div>
   ${SY?`<p class="small mut">Halaman ini menyimpan progres di akunmu dan menyamakannya di semua perangkat. Versi GitHub menyimpan progres sendiri, jadi pakai satu versi saja setiap hari.</p>`:`<div class="box p" id="satuAlamat"><h4>Pakai satu alamat dan satu browser setiap hari</h4><p style="margin:0">Progres di versi ini hanya tersimpan di browser yang sedang kamu pakai. Kalau membuka di HP lain, browser lain, atau alamat lain, progresnya mulai dari kosong. Untuk pindah, simpan lalu pulihkan lewat <a href="#cadangan">Cadangan</a>.</p></div>`}
